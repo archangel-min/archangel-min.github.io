@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 갓생 유형 테스트</title>
+<meta name="claude:search" content="12문항에 답하면 아침형·밤형, 계획형·즉흥형, 혼자형·함께형 세 축으로 8가지 2027 갓생 유형 중 하나를 알려 주는 심리테스트 웹앱. 결과 카드는 이미지로 저장해 SNS에 공유할 수 있고, 유형별 새해 루틴과 궁합 유형을 보여 준다. 노란 해돋이 일러스트와 굵은 한글 제목의 MBTI식 성향 테스트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="12문항으로 알아보는 나의 2027 갓생 유형. 아침형·밤형, 계획형·즉흥형, 혼자형·함께형 8가지 결과와 궁합.">
+<meta property="og:type" content="website"><meta property="og:title" content="2027 갓생 유형 테스트"><meta property="og:description" content="12문항으로 알아보는 나의 2027 갓생 유형. 아침형·밤형, 계획형·즉흥형, 혼자형·함께형 8가지 결과와 궁합."><meta property="og:url" content="https://hyoma-creater.github.io/test/"><meta property="og:image" content="https://hyoma-creater.github.io/img/og-test.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5b3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16130e);--ink:light-dark(#1b1712,#f6efe2);--soft:light-dark(#6b6255,#b9ae9c);--card:light-dark(#ffffff,#221e17);--line:light-dark(#eadfca,#3a3328);--sun:#ffd23f;--coral:#ff5b3a;--sky:#2f6bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 20px}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.primary{background:#1b1712;color:#fff;font-weight:700;font-size:17px}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor;font-weight:600}
+header.hero{background:var(--sun);color:#1b1712}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px)}
+.hero p{font-size:18px;max-width:30em;margin:16px 0 24px}
+.hero small{display:block;margin-top:12px;color:#5a4b1c}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:220px;order:-1}}
+#quiz,#result{display:none}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px);max-width:680px;margin:0 auto}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.qno{color:var(--soft);font-weight:600}
+.qcard h2{font-size:clamp(26px,4.4vw,36px);margin:12px 0 24px}
+.opts{display:grid;gap:12px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:17px;padding:16px 18px;min-height:64px}
+.opts button:hover{border-color:var(--coral)}
+.back{margin-top:16px;background:none;color:var(--soft);padding:8px 0;min-height:44px}
+.res{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.res{grid-template-columns:1fr}}
+#shot{width:100%;border-radius:24px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.hint{color:var(--soft);font-size:14px;margin:10px 0 0;text-align:center}
+.res h2{font-size:clamp(32px,5vw,48px)}
+.tag{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:12px;color:#fff}
+.axis{margin:20px 0}
+.ax{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.ax span:last-child{text-align:right}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral)}
+.res h3{font-size:22px;margin:24px 0 8px}
+.res ul{margin:0;padding-left:20px}
+.res li{margin:4px 0}
+.match{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:8px}
+.dot{width:44px;height:44px;border-radius:50%;flex:none}
+.rec{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1712;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.all{background:#1b1712;color:#fff6e0}
+.all h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:8px}
+.all>.wrap>p{color:#cfc3a8;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tcard{border-radius:20px;padding:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.tcard b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;line-height:1.15}
+.tcard small{opacity:.85;font-size:13px}
+.tcard p{margin:0;font-size:15px}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band" id="intro">
+  <div class="wrap">
+    <div>
+      <h1>2027 갓생 유형 테스트</h1>
+      <p>12문항, 1분이면 끝. 아침형인지 밤형인지, 계획파인지 즉흥파인지, 혼자 달리는지 같이 달리는지로 나만의 새해 갓생 공식을 찾아 드려요.</p>
+      <button class="primary" id="start">테스트 시작하기</button>
+      <small>8가지 유형 · 결과 이미지 저장 · 궁합 유형 확인</small>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="수평선 위로 떠오르는 해와 지는 달">
+      <defs>
+        <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5b3a"/></linearGradient>
+      </defs>
+      <rect width="400" height="300" rx="28" fill="url(#s)"/>
+      <circle cx="318" cy="70" r="30" fill="#fff6d6"/><circle cx="332" cy="60" r="28" fill="url(#s)"/>
+      <g fill="#fff6d6"><circle cx="60" cy="50" r="3"/><circle cx="110" cy="80" r="2"/><circle cx="250" cy="40" r="2.5"/><circle cx="200" cy="96" r="2"/></g>
+      <circle cx="170" cy="200" r="86" fill="#ff8a3d"/><path d="M110 150a86 86 0 0 1 40-32" stroke="#ffc07a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="0" y="200" width="400" height="100" fill="url(#sea)"/>
+      <g stroke="#ffd23f" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M110 224h120"/><path d="M135 246h70"/><path d="M155 266h30"/></g>
+      <g transform="translate(290 168)"><rect x="0" y="0" width="66" height="84" rx="8" fill="#1b1712"/><rect x="8" y="10" width="50" height="6" rx="3" fill="#ffd23f"/><g fill="#fff6e0"><rect x="8" y="26" width="10" height="10" rx="2"/><rect x="8" y="44" width="10" height="10" rx="2"/><rect x="8" y="62" width="10" height="10" rx="2"/></g><g stroke="#fff6e0" stroke-width="4" stroke-linecap="round"><path d="M24 31h30M24 49h24M24 67h28"/></g><path d="M10 31l3 3 6-7M10 49l3 3 6-7" stroke="#ff5b3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="quiz" aria-live="polite">
+    <div class="qcard">
+      <div class="prog"><i id="pbar" style="width:0"></i></div>
+      <div class="qno" id="qno"></div>
+      <h2 id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+      <button class="back" id="back">이전 문항</button>
+    </div>
+  </section>
+
+  <section class="band" id="result">
+    <div class="wrap res">
+      <div>
+        <img id="shot" alt="나의 갓생 유형 결과 카드">
+        <p class="hint">이미지를 길게 누르거나 우클릭해서 저장하고 스토리에 올려 보세요.</p>
+      </div>
+      <div>
+        <span class="tag" id="rtag"></span>
+        <h2 id="rname"></h2>
+        <p id="rdesc"></p>
+        <div class="axis" id="raxis"></div>
+        <h3>2027 추천 루틴</h3>
+        <ul id="rtips"></ul>
+        <h3>환상의 짝꿍</h3>
+        <div class="match" id="rmatch"></div>
+        <h3>추천 플래너</h3>
+        <div class="rec" id="rrec"></div>
+        <div class="acts">
+          <button class="primary" id="copy">결과 문구 복사</button>
+          <button class="ghost" id="again">다시 하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 자리: 자체 도메인에 올린 뒤 카카오 애드핏/구글 애드센스 코드를 이 위치에 넣는다 -->
+
+  <section class="band all">
+    <div class="wrap">
+      <h2>8가지 갓생 유형</h2>
+      <p>세 가지 축의 조합으로 나뉘어요. 친구 유형도 찾아보세요.</p>
+      <div class="grid" id="types"></div>
+    </div>
+  </section>
+</main>
+<footer><a href="/" style="color:inherit">다른 앱 보기</a> · <a href="/privacy.html" style="color:inherit">개인정보처리방침</a><br>재미로 보는 성향 테스트입니다. 심리 검사나 진단을 대신하지 않아요.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const Q=[
+ ['알람 없이 눈이 떠지는 시간은?','오전 7시 전, 몸이 먼저 일어나요','오전 10시 이후가 자연스러워요',0],
+ ['집중이 제일 잘 되는 시간대는?','카페 오픈런한 오전','모두 잠든 새벽 1시',0],
+ ['주말의 첫 일정은?','아침 러닝이나 필라테스','오후 2시 브런치가 첫 끼',0],
+ ['2027년 1월 1일 해돋이는?','무조건 직접 보러 간다','따뜻한 이불 속에서 라이브로 본다',0],
+ ['여행 준비 스타일은?','동선과 예산을 시트에 정리','숙소만 잡고 나머지는 현지에서',1],
+ ['할 일 관리는 어떻게?','투두리스트와 플래너가 필수','다 머릿속에 있어요',1],
+ ['월급날 제일 먼저 하는 일은?','저축과 고정비 이체부터','장바구니 결제부터',1],
+ ['갑자기 3시간이 비었다면?','밀린 할 일을 해치운다','끌리는 팝업스토어로 간다',1],
+ ['공부하거나 일할 때는?','노캔 이어폰 끼고 혼자','스터디카페나 캠스터디로 같이',2],
+ ['새해 목표를 세웠다면?','조용히 하고 결과만 보여 준다','인스타 스토리에 먼저 공표한다',2],
+ ['지친 날 에너지 충전법은?','혼자 넷플릭스 정주행','친구 불러서 맛집 탐방',2],
+ ['운동을 시작한다면?','혼자 헬스나 홈트','러닝크루나 원데이 클래스',2]
+];
+const AX=[['아침형','밤형'],['계획형','즉흥형'],['혼자형','함께형']];
+const T={
+ MPS:{n:'새벽 설계자',c:'#ff5b3a',o:'해 뜨기 전에 하루 설계를 끝내는 체크리스트 장인',d:'남들이 알람을 끌 때 이미 오늘 할 일의 절반을 끝낸 사람. 조용한 아침과 빈틈없는 계획에서 힘이 나요. 다만 계획이 틀어지면 하루 전체를 망쳤다고 느끼기 쉬워요.',t:['평일 기상 시간을 고정하고 주말엔 1시간까지만 늦추기','하루 할 일은 3개만 적고 나머지는 내일 칸으로','월말마다 루틴을 점검하는 30분 회고'],m:'NFT',p:'미니멀 플래너'},
+ MPT:{n:'갓생 크루장',c:'#2f6bff',o:'아침 스터디를 열고 모두를 끌고 가는 리더',d:'혼자보다 같이 할 때 몇 배로 달리는 사람. 계획을 세워 공유하고 사람들을 모으는 데 재능이 있어요. 남의 페이스까지 챙기다 정작 내 목표를 놓치지 않게 조심하세요.',t:['주 1회 아침 인증 스터디 열기','공동 목표와 개인 목표를 따로 적기','한 달에 하루는 혼자만의 정비일'],m:'NFS',p:'스터디 플래너'},
+ MFS:{n:'아침 산책 철학자',c:'#e9a400',o:'계획은 느슨하게, 아침 공기는 진하게',d:'일찍 일어나지만 하루를 빡빡하게 묶지는 않는 사람. 산책하다 떠오른 생각을 바로 실행하는 감각파예요. 큰 목표는 작은 습관으로 쪼갤 때 가장 잘 굴러가요.',t:['아침 20분 산책과 한 줄 일기','목표 대신 습관 트래커 3칸','분기마다 하고 싶은 것 리스트 갱신'],m:'NPT',p:'파스텔 플래너'},
+ MFT:{n:'브런치 에너자이저',c:'#ff7aa8',o:'오전부터 약속을 잡는 인간 비타민',d:'아침 에너지가 넘치고 사람을 만날 때 충전되는 사람. 즉흥 약속도 마다하지 않아 늘 일정이 꽉 차 있어요. 지출과 체력 관리만 챙기면 2027년은 당신 것.',t:['약속 많은 달엔 지출 한도부터 정하기','주 2회는 약속 없는 저녁 만들기','하고 싶은 것 버킷리스트를 친구와 공유'],m:'NPS',p:'머니 플래너'},
+ NPS:{n:'심야 전략가',c:'#3d2c8d',o:'밤 11시에 가장 날카로워지는 기획자',d:'세상이 조용해지면 머리가 켜지는 사람. 혼자 깊게 파고들어 완성도 높은 결과를 내요. 수면 리듬이 무너지지 않도록 마감 시간을 정해 두는 게 핵심이에요.',t:['새벽 1시를 작업 마감 시간으로 고정','다음 날 오전엔 회의·약속 잡지 않기','주간 계획은 일요일 밤에 30분'],m:'MFT',p:'다크 플래너'},
+ NPT:{n:'밤샘 프로젝트 매니저',c:'#0f7a6b',o:'단톡방 마감 공지를 올리는 사람',d:'밤에 팀을 모아 일을 끝내는 해결사. 계획을 세우고 역할을 나누는 데 능해요. 혼자 다 떠안지 말고 일찍 도움을 요청하는 연습이 필요해요.',t:['팀 일정은 공유 캘린더로 한 번에','마감 3일 전을 나만의 마감으로','주 1회 수면 보충일'],m:'MFS',p:'스터디 플래너'},
+ NFS:{n:'새벽감성 크리에이터',c:'#23395b',o:'모두 잘 때 영감이 쏟아지는 작업자',d:'밤의 감성과 즉흥적인 몰입에서 작품이 나오는 사람. 아이디어는 많지만 끝맺음이 숙제예요. 마감과 기록 습관만 붙이면 결과물이 쌓여요.',t:['떠오른 아이디어는 메모 앱 한 곳에만','한 달에 하나씩 완성작 공개하기','작업 시작 시간만 정하고 끝은 자유롭게'],m:'MPT',p:'다크 플래너'},
+ NFT:{n:'불금 무드메이커',c:'#d6336c',o:'밤이 될수록 텐션이 오르는 분위기 메이커',d:'사람과 밤과 즉흥을 사랑하는 사람. 어디서든 분위기를 살리는 재능이 있어요. 2027년엔 통장과 컨디션을 같이 챙기는 게 진짜 갓생이에요.',t:['주간 용돈 예산을 정하고 남은 돈은 저축','약속 다음 날은 오전 일정 비우기','한 달 목표 하나만 친구와 같이 인증'],m:'MPS',p:'머니 플래너'}
+};
+const $=i=>document.getElementById(i);
+let i=0,ans=[];
+const show=id=>['intro','quiz','result'].forEach(s=>$(s).style.display=s===id?(s==='intro'?'':'block'):'none');
+function ask(){
+  const q=Q[i];
+  $('pbar').style.width=(i/Q.length*100)+'%';
+  $('qno').textContent=`Q${i+1} / ${Q.length}`;
+  $('qtext').textContent=q[0];
+  $('opts').innerHTML=[1,2].map(k=>`<button data-k="${k-1}">${q[k]}</button>`).join('');
+  $('back').style.visibility=i?'visible':'hidden';
+}
+function code(a){
+  const sc=[0,0,0],first=[null,null,null];
+  a.forEach((v,k)=>{const x=Q[k][3];sc[x]+=v?0:1;if(first[x]===null)first[x]=v});
+  const pct=sc.map(s=>Math.round(s/4*100));
+  const pick=sc.map((s,x)=>s>2?0:s<2?1:first[x]);
+  return {c:['MN'[pick[0]],'PF'[pick[1]],'ST'[pick[2]]].join(''),pct};
+}
+async function card(k){
+  const t=T[k],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  try{await document.fonts.load('120px "Black Han Sans"',t.n);await document.fonts.load('700 44px Pretendard','나의 갓생 유형'+t.o+t.n)}catch(e){}
+  const g=cv.getContext('2d'),night=k[0]==='N';
+  g.fillStyle=t.c;g.fillRect(0,0,W,H);
+  g.fillStyle=night?'rgba(255,255,255,.9)':'#ffd23f';
+  g.beginPath();g.arc(W-200,260,night?110:150,0,Math.PI*2);g.fill();
+  if(night){g.fillStyle=t.c;g.beginPath();g.arc(W-160,230,100,0,Math.PI*2);g.fill();}
+  g.fillStyle='rgba(255,255,255,.18)';[[120,140,6],[300,90,4],[520,200,5],[680,110,3]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+  g.fillStyle='#fff';g.font='700 44px Pretendard, sans-serif';g.fillText('나의 2027 갓생 유형',90,500);
+  g.font='120px "Black Han Sans", sans-serif';
+  const words=t.n.split(' ');let line='',y=650;
+  words.forEach(w=>{const tt=line?line+' '+w:w;if(g.measureText(tt).width>W-180){g.fillText(line,90,y);y+=140;line=w}else line=tt});g.fillText(line,90,y);
+  g.font='500 40px Pretendard, sans-serif';g.globalAlpha=.92;
+  let l2='',y2=y+100;[...t.o].forEach(ch=>{if(g.measureText(l2+ch).width>W-180){g.fillText(l2,90,y2);y2+=56;l2=ch}else l2+=ch});g.fillText(l2,90,y2);g.globalAlpha=1;
+  const lab=[AX[0][k[0]==='M'?0:1],AX[1][k[1]==='P'?0:1],AX[2][k[2]==='S'?0:1]];
+  g.font='700 38px Pretendard, sans-serif';let x=90;
+  lab.forEach(s=>{const w=g.measureText(s).width+56;g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.roundRect(x,H-300,w,76,38);g.fill();g.fillStyle='#fff';g.fillText(s,x+28,H-249);x+=w+16});
+  g.fillStyle='rgba(255,255,255,.75)';g.font='500 34px Pretendard, sans-serif';g.fillText('환상의 짝꿍 · '+T[t.m].n,90,H-150);
+  g.fillText('2027 갓생 유형 테스트',90,H-96);
+  return cv.toDataURL('image/png');
+}
+async function result(k,pct){
+  const t=T[k];
+  show('result');
+  $('rtag').textContent=k;$('rtag').style.background=t.c;
+  $('rname').textContent=t.n;$('rdesc').textContent=t.d;
+  $('raxis').innerHTML=pct?AX.map((a,x)=>`<div class="ax"><span>${a[0]}</span><div class="bar"><i style="width:${pct[x]}%"></i></div><span>${a[1]}</span></div>`).join(''):'';
+  $('rtips').innerHTML=t.t.map(s=>`<li>${s}</li>`).join('');
+  const m=T[t.m];
+  $('rmatch').innerHTML=`<span class="dot" style="background:${m.c}"></span><div><b>${m.n}</b><br><small>${m.o}</small></div>`;
+  $('rrec').innerHTML=`<b>2027 하이퍼링크 디지털 플래너 · ${t.p}</b><br><small>${t.n} 유형의 리듬에 맞춘 구성이에요. 굿노트·노타빌리티에서 바로 쓰는 PDF.</small>`;
+  try{history.replaceState(null,'','#type-'+k.toLowerCase())}catch(e){}
+  window.scrollTo({top:$('result').offsetTop-8});
+  $('shot').src=await card(k);
+  window.__k=k;
+}
+function pickAns(k){
+  ans[i]=k;i++;
+  if(i<Q.length)ask();else{const r=code(ans);result(r.c,r.pct)}
+}
+$('start').addEventListener('click',()=>{i=0;ans=[];show('quiz');ask();window.scrollTo({top:0})});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickAns(+b.dataset.k)});
+$('back').addEventListener('click',()=>{if(i>0){i--;ask()}});
+$('again').addEventListener('click',()=>{try{history.replaceState(null,'','#')}catch(e){}show('intro');window.scrollTo({top:0})});
+const toast=s=>{const el=$('toast');el.textContent=s;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+$('copy').addEventListener('click',async()=>{
+  const t=T[window.__k];const link=window.top===window?' '+location.href:'';
+  const txt=`나의 2027 갓생 유형은 「${t.n}」! ${t.o}. 너는 무슨 유형이야?${link}`;
+  try{await navigator.clipboard.writeText(txt);toast('복사했어요')}catch(e){toast('복사가 막혀 있어요. 화면을 캡처해 주세요')}
+});
+$('types').innerHTML=Object.entries(T).map(([k,t])=>`<a class="tcard" href="#type-${k.toLowerCase()}" style="background:${t.c};text-decoration:none"><small>${AX[0][k[0]==='M'?0:1]} · ${AX[1][k[1]==='P'?0:1]} · ${AX[2][k[2]==='S'?0:1]}</small><b>${t.n}</b><p>${t.o}</p></a>`).join('');
+function route(){const m=location.hash.match(/^#type-([mn][pf][st])$/);if(m)result(m[1].toUpperCase(),null)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

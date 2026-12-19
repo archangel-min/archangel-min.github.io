@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 만다라트 메이커</title>
+<meta name="claude:search" content="가운데 핵심 목표 하나와 세부 목표 8개, 실천 과제 64개를 9x9 칸에 채우는 만다라트 목표 계획표 웹앱. 블록을 눌러 크게 편집하면 세부 목표가 바깥 블록 가운데에 자동으로 이어지고, 색 테마를 골라 배경화면용 이미지로 저장할 수 있다. 오타니 만다라트로 알려진 신년 목표 세우기 도구.">
+<meta name="description" content="핵심 목표 1개, 세부 목표 8개, 실천 과제 64개. 2027 목표를 9칸 만다라트로 채우고 배경화면으로 저장하세요.">
+<meta property="og:type" content="website"><meta property="og:title" content="2027 만다라트 메이커"><meta property="og:description" content="핵심 목표 1개, 세부 목표 8개, 실천 과제 64개. 2027 목표를 9칸 만다라트로 채우고 배경화면으로 저장하세요."><meta property="og:url" content="https://hyoma-creater.github.io/mandalart/"><meta property="og:image" content="https://hyoma-creater.github.io/img/og-mandalart.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5b3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#666,#aaa);--line:light-dark(#e4e4e4,#2e2e2e);--cell:light-dark(#f6f6f4,#1d1d1d);--a:#ff4f2e;--b:#ffe3dc;--c:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:10px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.top{background:var(--a);color:#fff;padding:clamp(20px,4vw,40px) max(5vw,16px)}
+.top .w{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,60px)}
+.top p{margin:8px 0 0;max-width:36em;opacity:.95}
+.sw{display:flex;gap:8px}
+.sw button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.6)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:880px){main{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;aspect-ratio:1;background:var(--bg)}
+.blk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:10px;background:var(--line);cursor:pointer;border:0;min-height:0}
+.blk[aria-current=true]{background:var(--a)}
+.blk span{background:var(--cell);border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(8px,1.15vw,12px);line-height:1.15;padding:2px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.blk span.k{background:var(--b);color:#141414;font-weight:700}
+.blk.mid span.k{background:var(--a);color:#fff}
+.ed h2{font-size:clamp(26px,3.4vw,36px)}
+.ed .sub{color:var(--soft);margin:6px 0 16px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big textarea{font:inherit;font-size:16px;aspect-ratio:1;resize:none;border-radius:14px;border:2px solid var(--line);background:var(--cell);color:var(--ink);padding:10px;text-align:center;line-height:1.3}
+.big textarea.k{background:var(--b);color:#141414;font-weight:700;border-color:var(--a)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nav button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools .main{background:var(--a);color:#fff;border-color:var(--a);font-weight:700}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+#out{display:none;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+#out img{width:min(100%,420px);display:block;border-radius:16px;box-shadow:0 12px 30px -16px rgba(0,0,0,.5)}
+.how{background:var(--c);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.how .w{max-width:1240px;margin:0 auto}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps div{border-top:3px solid var(--a);padding-top:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{margin:0;opacity:.85}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <div>
+      <h1>2027 만다라트 메이커</h1>
+      <p>핵심 목표 1개, 세부 목표 8개, 실천 과제 64개. 블록을 눌러 채우면 9칸 계획표가 완성되고, 배경화면 이미지로 저장할 수 있어요.</p>
+    </div>
+    <div class="sw" id="sw" aria-label="색 테마"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="board" id="board" aria-label="만다라트 전체 보기"></div>
+    <p class="note">예시로 채워 둔 계획표예요. 비우기를 누르면 처음부터 쓸 수 있어요. 입력한 내용은 이 브라우저에 자동 저장돼요.</p>
+  </section>
+  <section class="ed">
+    <h2 id="etitle"></h2>
+    <p class="sub" id="esub"></p>
+    <div class="big" id="big"></div>
+    <div class="nav" id="nav"></div>
+    <div class="tools">
+      <button class="main" id="img">이미지로 만들기</button>
+      <button id="copy">텍스트 복사</button>
+      <button id="undo">되돌리기</button>
+      <button id="ex">예시 불러오기</button>
+      <button id="clear">비우기</button>
+    </div>
+  </section>
+</main>
+<div id="out">
+  <img id="shot" alt="완성된 만다라트 이미지">
+  <p class="note">이미지를 길게 누르거나 우클릭해서 저장하세요. 휴대폰 배경화면 비율(9:16)이에요.</p>
+</div>
+
+<section class="how">
+  <div class="w">
+    <h2>만다라트, 이렇게 채우면 끝까지 가요</h2>
+    <div class="steps">
+      <div><b>가운데 한 줄</b><p>2027년 말에 이뤄져 있으면 좋을 한 가지를 숫자로 적어요. 예: 토익 900, 저축 1,000만 원.</p></div>
+      <div><b>세부 목표 8개</b><p>그 목표를 이루려면 필요한 영역을 나눠요. 공부, 돈, 체력, 관계처럼 서로 겹치지 않게.</p></div>
+      <div><b>실천 과제 64개</b><p>각 영역마다 이번 주에 바로 할 수 있는 행동을 8개씩. 동사로 끝나면 좋아요.</p></div>
+      <div><b>매달 다시 보기</b><p>배경화면으로 두고, 월말에 해낸 칸을 확인하며 막힌 칸만 바꿔 써요.</p></div>
+    </div>
+  </div>
+</section>
+<footer style="padding:24px 16px;text-align:center;font-size:13px;color:var(--soft)"><a href="/" style="color:inherit">다른 앱 보기</a> · <a href="/privacy.html" style="color:inherit">개인정보처리방침</a></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const THEMES=[['#ff4f2e','#ffe3dc','#141414'],['#2f6bff','#dfe8ff','#0d1530'],['#e0a100','#fff1c2','#1d1a12'],['#d6336c','#ffdbe7','#24101a'],['#141414','#e8e8e8','#141414']];
+const EX={c:'2027 갓생 완성',s:['토익 900','저축 1천만','바디프로필','독서 50권','부업 시작','자격증','관계','멘탈'],t:[
+['매일 단어 50개','주 2회 LC 모의','RC 파트5 매일','오답노트','3월 첫 응시','스터디 가입','쉐도잉 15분','유튜브 대신 팟캐'],
+['월급날 자동이체','가계부 매일','배달 주 1회','구독 정리','적금 2개','중고 판매','무지출 데이','파킹통장'],
+['주 4회 헬스','단백질 챙기기','야식 끊기','물 2L','만보 걷기','스트레칭','PT 10회','6월 촬영'],
+['출퇴근 독서','월 4권','독서모임','한 줄 서평','e북 구독','고전 1권','자기계발 6권','소설 20권'],
+['아이템 정하기','주말 2시간','크몽 등록','포트폴리오','SNS 계정','월 10만 원','강의 1개','기록 남기기'],
+['컴활 1급','시험 일정 확인','기출 3회독','인강 완강','상반기 취득','스터디 모집','요약노트','하루 1시간'],
+['부모님 연락','친구 월 1회','감사 표현','약속 지키기','생일 챙기기','먼저 연락','험담 안 하기','경청하기'],
+['명상 10분','일기 쓰기','디지털 디톡스','잠 7시간','취미 하나','비교 안 하기','상담 받아보기','혼자 여행']
+]};
+const POS=[0,1,2,3,5,6,7,8];
+const $=id=>document.getElementById(id);
+let S,cur=4,hist=[],theme=0;
+const blank=()=>({c:'',s:Array(8).fill(''),t:Array.from({length:8},()=>Array(8).fill(''))});
+try{const d=JSON.parse(localStorage.getItem('mandalart27')||'null');if(d&&d.s)S=d;theme=+(localStorage.getItem('mandalart27t')||0)}catch(e){}
+if(!S)S=JSON.parse(JSON.stringify(EX));
+const save=()=>{try{localStorage.setItem('mandalart27',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cellsOf(b){
+  if(b===4){const a=[];let k=0;for(let p=0;p<9;p++)a.push(p===4?S.c:S.s[k++]);return a}
+  const g=POS.indexOf(b);const a=[];let k=0;for(let p=0;p<9;p++)a.push(p===4?S.s[g]:S.t[g][k++]);return a;
+}
+function setCell(b,p,v){
+  if(b===4){if(p===4)S.c=v;else S.s[POS.indexOf(p)]=v}
+  else{const g=POS.indexOf(b);if(p===4)S.s[g]=v;else S.t[g][POS.indexOf(p)]=v}
+}
+function drawBoard(){
+  $('board').innerHTML=[...Array(9)].map((_,b)=>`<button class="blk${b===4?' mid':''}" data-b="${b}" aria-current="${b===cur}" aria-label="${b===4?'핵심 목표 블록':esc(S.s[POS.indexOf(b)]||'세부 목표')+' 블록'}">${cellsOf(b).map((v,p)=>`<span class="${p===4?'k':''}">${esc(v)}</span>`).join('')}</button>`).join('');
+}
+function drawEd(){
+  const g=cur===4?-1:POS.indexOf(cur);
+  $('etitle').textContent=cur===4?'핵심 목표와 세부 목표 8개':(S.s[g]||`세부 목표 ${g+1}`);
+  $('esub').textContent=cur===4?'가운데에 핵심 목표, 둘레에 세부 목표를 적어요. 둘레 칸은 바깥 블록 가운데로 이어져요.':'가운데는 세부 목표, 둘레 8칸에 실천 과제를 적어요.';
+  const c=cellsOf(cur);
+  $('big').innerHTML=c.map((v,p)=>`<textarea id="c${p}" data-p="${p}" class="${p===4?'k':''}" maxlength="24" aria-label="${p===4?(cur===4?'핵심 목표':'세부 목표'):(cur===4?'세부 목표':'실천 과제')}" placeholder="${p===4?(cur===4?'핵심 목표':'세부 목표'):(cur===4?'세부 목표':'실천 과제')}">${esc(v)}</textarea>`).join('');
+  $('nav').innerHTML=[4,...POS].map(b=>`<button data-b="${b}" class="${b===cur?'on':''}">${b===4?'핵심':esc((S.s[POS.indexOf(b)]||'목표 '+(POS.indexOf(b)+1)).slice(0,6))}</button>`).join('');
+}
+function applyTheme(){
+  const [a,b,c]=THEMES[theme];const r=document.documentElement.style;r.setProperty('--a',a);r.setProperty('--b',b);r.setProperty('--c',c);
+  $('sw').innerHTML=THEMES.map((t,k)=>`<button data-t="${k}" aria-label="테마 ${k+1}" aria-pressed="${k===theme}" style="background:${t[0]}"></button>`).join('');
+}
+const go=b=>{cur=b;drawBoard();drawEd()};
+let snapT=0;
+const snap=()=>{const now=Date.now();if(now-snapT>1500){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift()}snapT=now};
+$('board').addEventListener('click',e=>{const b=e.target.closest('.blk');if(b)go(+b.dataset.b)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.b)});
+$('big').addEventListener('input',e=>{const t=e.target;snap();setCell(cur,+t.dataset.p,t.value);save();drawBoard();if(+t.dataset.p===4||cur===4){$('etitle').textContent=cur===4?'핵심 목표와 세부 목표 8개':(S.s[POS.indexOf(cur)]||'세부 목표')}});
+$('big').addEventListener('change',()=>drawEd());
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=+b.dataset.t;try{localStorage.setItem('mandalart27t',theme)}catch(x){}applyTheme()});
+$('undo').addEventListener('click',()=>{if(!hist.length)return toast('되돌릴 내용이 없어요');S=JSON.parse(hist.pop());snapT=0;save();go(cur)});
+$('ex').addEventListener('click',()=>{hist.push(JSON.stringify(S));S=JSON.parse(JSON.stringify(EX));save();go(4)});
+$('clear').addEventListener('click',()=>{hist.push(JSON.stringify(S));S=blank();save();go(4);toast('비웠어요. 되돌리기로 복구할 수 있어요')});
+const toast=s=>{const el=$('toast');el.textContent=s;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+$('copy').addEventListener('click',async()=>{
+  const txt=`[2027 만다라트] ${S.c}\n`+S.s.map((s,g)=>`\n■ ${s}\n`+S.t[g].filter(Boolean).map(t=>'  - '+t).join('\n')).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('복사했어요')}catch(e){toast('복사가 막혀 있어요')}
+});
+function wrap(g,s,x,y,w,lh,max){
+  const lines=[];let l='';for(const ch of s){if(g.measureText(l+ch).width>w&&l){lines.push(l);l=ch}else l+=ch}if(l)lines.push(l);
+  const L=lines.slice(0,max);const y0=y-(L.length-1)*lh/2;L.forEach((t,i)=>g.fillText(t,x,y0+i*lh));
+}
+$('img').addEventListener('click',async()=>{
+  try{await document.fonts.load('64px "Black Han Sans"','2027 MANDALART')}catch(e){}
+  const [A,B,C]=THEMES[theme],W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle=A;g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';g.font='64px "Black Han Sans", sans-serif';g.textAlign='left';g.fillText('2027 MANDALART',70,300);
+  g.font='700 44px Pretendard, sans-serif';g.fillText(S.c||'나의 핵심 목표',70,380);
+  const pad=50,gap=16,size=W-pad*2,bs=(size-gap*2)/3,cg=5,cs=(bs-cg*2-12)/3,top=520;
+  for(let b=0;b<9;b++){
+    const bx=pad+(b%3)*(bs+gap),by=top+Math.floor(b/3)*(bs+gap);
+    g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.roundRect(bx,by,bs,bs,18);g.fill();
+    cellsOf(b).forEach((v,p)=>{
+      const x=bx+6+(p%3)*(cs+cg),y=by+6+Math.floor(p/3)*(cs+cg),k=p===4;
+      g.fillStyle=k?(b===4?C:B):'#fff';g.beginPath();g.roundRect(x,y,cs,cs,10);g.fill();
+      g.fillStyle=k&&b===4?'#fff':'#141414';g.font=(k?'700 ':'500 ')+'19px Pretendard, sans-serif';g.textAlign='center';g.textBaseline='middle';
+      wrap(g,v,x+cs/2,y+cs/2,cs-12,23,4);g.textAlign='left';g.textBaseline='alphabetic';
+    });
+  }
+  g.fillStyle='rgba(255,255,255,.8)';g.font='500 30px Pretendard, sans-serif';g.fillText('매달 한 번, 해낸 칸을 세어 보기',70,H-140);
+  $('shot').src=cv.toDataURL('image/png');$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+applyTheme();go(4);
+}
+</script>
+</body>
+</html>
