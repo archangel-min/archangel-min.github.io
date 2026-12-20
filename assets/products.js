@@ -1,0 +1,17 @@
+/* 추천 상품 목록: 새 상품은 이 배열에 한 줄씩 추가하면 홈과 모든 앱 화면에 자동으로 나옵니다.
+   img: /img/products/ 에 넣은 사진 경로, badge: 작은 분홍 라벨(없으면 ''), cat: 홈에서 묶일 섹션 */
+window.GL_PRODUCTS=[
+ {id:'bubblewrap',name:'국내생산 3중 단열 뽁뽁이',price:'9,680원',note:'창문에 물만 뿌려 붙이면 외풍이 확 줄어요',badge:'릴스 속 그 제품',cat:'겨울 꿀템',img:'/img/products/bubblewrap.jpg',url:'https://link.coupang.com/a/jDcCz1twaq',featured:true}
+];
+window.GL_DISCLOSURE='이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+(function(){
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const card=p=>`<a class="pc" href="${esc(p.url)}" target="_blank" rel="sponsored noopener" data-name="${esc(p.name+' '+p.note+' '+p.cat)}">
+<div class="pc-img"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="pc-badge">${esc(p.badge)}</span>`:''}</div>
+<div class="pc-body"><b>${esc(p.name)}</b><small>${esc(p.note)}</small><span class="pc-price">${esc(p.price)}</span></div></a>`;
+ window.GL_card=card;
+ document.querySelectorAll('[data-gl-picks]').forEach(el=>{
+  const list=window.GL_PRODUCTS.slice(0,+el.dataset.glPicks||4);
+  el.innerHTML=`<div class="glp"><div class="glp-h"><h2>오늘의 추천템</h2><a href="/#shop">전체 보기</a></div><div class="pc-grid${list.length===1?' one':''}">${list.map(card).join('')}</div><p class="glp-dis">${GL_DISCLOSURE} 가격은 변동될 수 있어요.</p></div>`;
+ });
+})();
