@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 갓생 유형 테스트</title>
 <meta name="claude:search" content="12문항에 답하면 아침형·밤형, 계획형·즉흥형, 혼자형·함께형 세 축으로 8가지 2027 갓생 유형 중 하나를 알려 주는 심리테스트 웹앱. 결과 카드는 이미지로 저장해 SNS에 공유할 수 있고, 유형별 새해 루틴과 궁합 유형을 보여 준다. 노란 해돋이 일러스트와 굵은 한글 제목의 MBTI식 성향 테스트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,8 +72,15 @@ header.hero{background:var(--sun);color:#1b1712}
 footer{padding:24px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="갓생 랩">
+<style>h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;font-weight:800;letter-spacing:-.03em}header.hero{margin:12px 16px 0;border-radius:28px;background:linear-gradient(135deg,#ffb340,#ff5e3a 55%,#ff2d92)!important;color:#fff!important}.hero small{color:rgba(255,255,255,.85)!important}.hero .primary{background:#fff!important;color:#ff3b30!important;border-radius:99px!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.4);transition:transform .15s}.hero .primary:active{transform:scale(.95)}.hero svg{border-radius:22px}@media(max-width:720px){.hero svg{max-height:150px!important}header.hero h1{font-size:34px!important}.hero p{font-size:16px!important;margin:10px 0 18px!important}}.qcard,.rec,.match,.tcard{border-radius:22px!important}.qcard{border:0!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}.opts button{border-radius:16px!important;transition:transform .12s}.opts button:active{transform:scale(.97)}button{border-radius:99px}</style>
 </head>
 <body>
+<div class="ios-nav"><div class="in"><a class="back" href="/"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 10.5 11 19"/></svg>홈</a><b>갓생 유형 테스트</b><span></span></div></div>
 <header class="hero band" id="intro">
   <div class="wrap">
     <div>
@@ -144,6 +151,8 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
     </div>
   </section>
 </main>
+<div data-gl-picks="4"></div>
+<script src="/assets/products.js" defer></script>
 <footer><a href="/" style="color:inherit">다른 앱 보기</a> · <a href="/privacy.html" style="color:inherit">개인정보처리방침</a><br>재미로 보는 성향 테스트입니다. 심리 검사나 진단을 대신하지 않아요.</footer>
 <div id="toast" role="status"></div>
 

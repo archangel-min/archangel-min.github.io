@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리 반 시네마 · 1년 추억 영상 메이커</title>
 <meta name="description" content="우리 반 1년 사진을 넣으면 달별로 정리하고, 테마와 음악, 엔딩 크레딧까지 넣은 추억 영상을 만들어 줘요. 사진은 서버로 보내지 않아요.">
 <meta property="og:type" content="website"><meta property="og:title" content="우리 반 시네마 · 1년 추억 영상 메이커"><meta property="og:description" content="사진을 끌어다 놓으면 달별 정리, 테마, 음악, 엔딩 크레딧까지. 종업식 영상을 5분 만에."><meta property="og:url" content="https://hyoma-creater.github.io/class-movie/"><meta property="og:image" content="https://hyoma-creater.github.io/img/og-class-movie.png"><meta name="twitter:card" content="summary_large_image">
@@ -86,8 +86,15 @@ footer{padding:28px 16px;text-align:center;font-size:13px;color:var(--soft)}foot
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1712;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="갓생 랩">
+<style>h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;font-weight:800;letter-spacing:-.03em}header.hero{margin:12px 16px 0;border-radius:28px;background:linear-gradient(135deg,#1c1c3c,#3a1c71 50%,#d76d77)!important}button,.btn{border-radius:99px}#drop{border-radius:28px}.it{border-radius:18px}</style>
 </head>
 <body>
+<div class="ios-nav"><div class="in"><a class="back" href="/"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 10.5 11 19"/></svg>홈</a><b>우리 반 시네마</b><span></span></div></div>
 <header class="hero">
 <div class="wrap">
   <div>
@@ -194,6 +201,8 @@ footer{padding:28px 16px;text-align:center;font-size:13px;color:var(--soft)}foot
   <div class="ad-slot" id="ad-bottom"></div>
 </div></section>
 </main>
+<div data-gl-picks="4"></div>
+<script src="/assets/products.js" defer></script>
 <footer>사진, 영상, 음악은 서버로 보내지 않고 이 기기 안에서만 처리돼요. · <a href="../privacy.html">개인정보처리방침</a> · <a href="../">갓생 랩</a></footer>
 <div id="toast" role="status"></div>
 
