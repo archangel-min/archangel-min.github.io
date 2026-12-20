@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 만다라트 메이커</title>
 <meta name="claude:search" content="가운데 핵심 목표 하나와 세부 목표 8개, 실천 과제 64개를 9x9 칸에 채우는 만다라트 목표 계획표 웹앱. 블록을 눌러 크게 편집하면 세부 목표가 바깥 블록 가운데에 자동으로 이어지고, 색 테마를 골라 배경화면용 이미지로 저장할 수 있다. 오타니 만다라트로 알려진 신년 목표 세우기 도구.">
 <meta name="description" content="핵심 목표 1개, 세부 목표 8개, 실천 과제 64개. 2027 목표를 9칸 만다라트로 채우고 배경화면으로 저장하세요.">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#666,#aaa);--line:light-dark(#e4e4e4,#2e2e2e);--cell:light-dark(#f6f6f4,#1d1d1d);--a:#1f3a68;--b:#e3e8f2;--c:#14213d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#666,#aaa);--line:light-dark(#e4e4e4,#2e2e2e);--cell:light-dark(#f6f6f4,#1d1d1d);--a:#ff4f2e;--b:#ffe3dc;--c:#141414}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -57,11 +57,15 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);d
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="갓생 랩">
+<style>h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;font-weight:800;letter-spacing:-.03em}header.top{margin:12px 16px 0;border-radius:28px;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#5856d6))!important}button,select{border-radius:99px}.big textarea{border-radius:18px}.blk{border-radius:12px}.how{margin:16px;border-radius:28px}</style>
 </head>
 <body>
-<div class="gl-nav"><div class="in"><a class="brand" href="/">갓생 랩<small>GODSAENG LAB</small></a><nav aria-label="사이트 메뉴"><a href="/">홈</a><a href="/test/">갓생 유형 테스트</a><a href="/mandalart/" aria-current="page">만다라트 메이커</a><a href="/class-movie/">우리 반 시네마</a></nav></div></div>
+<div class="ios-nav"><div class="in"><a class="back" href="/"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 10.5 11 19"/></svg>투데이</a><b>만다라트</b><span></span></div></div>
 <header class="top">
   <div class="w">
     <div>
@@ -107,10 +111,10 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);d
     </div>
   </div>
 </section>
-<aside class="gl-pick" aria-label="추천 상품"><div class="box">
-<div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="22" height="22" rx="2"/><path d="M15 4v22M4 15h22"/><circle cx="9.5" cy="9.5" r="1.6"/><circle cx="20.5" cy="20.5" r="1.6"/></svg></div>
-<div><div class="lbl">RECOMMENDED · 겨울 준비</div><h3>국내생산 3중 단열 뽁뽁이</h3><p>창문 단열로 외풍을 줄이고 난방비를 아끼는 겨울 필수품. 게시 시점 가격 9,680원 (변동 가능)</p></div>
-<a class="go" href="https://link.coupang.com/a/jDcCz1twaq" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>
+<aside class="gl-pick" aria-label="추천 상품"><p class="cap">오늘의 추천템</p><div class="box">
+<div class="ico" aria-hidden="true">❄️</div>
+<div><h3>창문 3중 단열 뽁뽁이</h3><p>국내생산 · 외풍 차단 · 난방비 절약<br><b>9,680원</b> · 가격은 변동될 수 있어요</p></div>
+<a class="go" href="https://link.coupang.com/a/jDcCz1twaq" target="_blank" rel="sponsored noopener">보기</a>
 <p class="dis">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div></aside>
 <footer style="padding:24px 16px;text-align:center;font-size:13px;color:var(--soft)"><a href="/" style="color:inherit">다른 앱 보기</a> · <a href="/privacy.html" style="color:inherit">개인정보처리방침</a></footer>
@@ -118,7 +122,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);d
 
 <script>
 {
-const THEMES=[['#1f3a68','#e3e8f2','#14213d'],['#2f6bff','#dfe8ff','#0d1530'],['#e0a100','#fff1c2','#1d1a12'],['#d6336c','#ffdbe7','#24101a'],['#141414','#e8e8e8','#141414']];
+const THEMES=[['#ff4f2e','#ffe3dc','#141414'],['#2f6bff','#dfe8ff','#0d1530'],['#e0a100','#fff1c2','#1d1a12'],['#d6336c','#ffdbe7','#24101a'],['#141414','#e8e8e8','#141414']];
 const EX={c:'2027 갓생 완성',s:['토익 900','저축 1천만','바디프로필','독서 50권','부업 시작','자격증','관계','멘탈'],t:[
 ['매일 단어 50개','주 2회 LC 모의','RC 파트5 매일','오답노트','3월 첫 응시','스터디 가입','쉐도잉 15분','유튜브 대신 팟캐'],
 ['월급날 자동이체','가계부 매일','배달 주 1회','구독 정리','적금 2개','중고 판매','무지출 데이','파킹통장'],
@@ -203,5 +207,6 @@ $('img').addEventListener('click',async()=>{
 applyTheme();go(4);
 }
 </script>
+<nav class="ios-tab" aria-label="탭 메뉴"><div class="in"><a href="/"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M14 2l2.6 7.4L24 12l-7.4 2.6L14 22l-2.6-7.4L4 12l7.4-2.6z"/><circle cx="22.5" cy="21.5" r="2.5"/></svg><span>투데이</span></a><a href="/test/"><svg viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="9" r="5.5"/><path d="M3.5 25c.8-6 5-9 10.5-9s9.7 3 10.5 9z"/></svg><span>테스트</span></a><a href="/mandalart/" aria-current="page"><svg viewBox="0 0 28 28" fill="currentColor"><rect x="3" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="3" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="3" y="18.5" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="18.5" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="18.5" width="6.5" height="6.5" rx="1.8"/></svg><span>만다라트</span></a><a href="/class-movie/"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M4 6.5A2.5 2.5 0 016.5 4h15A2.5 2.5 0 0124 6.5v15a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 014 21.5zM11.5 9.5v9l7-4.5z" fill-rule="evenodd"/></svg><span>시네마</span></a></div></nav>
 </body>
 </html>

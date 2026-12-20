@@ -2,79 +2,144 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>갓생 랩 · 새해 계획을 돕는 무료 웹 도구</title>
-<meta name="description" content="2027 새해를 위한 무료 웹 도구 모음. 갓생 유형 테스트, 만다라트 목표 메이커, 우리 반 추억 영상 메이커.">
-<meta property="og:type" content="website"><meta property="og:title" content="갓생 랩"><meta property="og:description" content="2027 새해를 위한 무료 웹 도구 모음. 갓생 유형 테스트, 만다라트 목표 메이커, 우리 반 추억 영상 메이커."><meta property="og:image" content="https://hyoma-creater.github.io/img/og-test.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%2314213d'/%3E%3Crect x='8' y='22' width='16' height='2' fill='%23a8874a'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>갓생 랩</title>
+<meta name="description" content="2027 새해 갓생을 위한 무료 미니 앱. 갓생 유형 테스트, 만다라트 메이커, 우리 반 추억 영상 메이커.">
+<meta property="og:type" content="website"><meta property="og:title" content="갓생 랩"><meta property="og:description" content="2027 새해 갓생을 위한 무료 미니 앱 모음"><meta property="og:image" content="https://hyoma-creater.github.io/img/og-test.png">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="갓생 랩">
 <style>
 :root{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;word-break:keep-all}
-.hero{background:var(--navy);color:#fff;padding:clamp(48px,8vw,96px) max(4vw,16px) clamp(40px,6vw,72px)}
-.hero .in{max-width:1120px;margin:0 auto}
-.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--sun);font-weight:700;margin:0 0 14px}
-.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.2;margin:0;max-width:16em}
-.hero p.lead{color:#d7dce7;font-size:clamp(16px,1.8vw,18px);margin:18px 0 0;max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#c9cfdc}
-.facts b{color:#fff;font-weight:700;margin-right:6px}
-main{max-width:1120px;margin:0 auto;padding:clamp(40px,6vw,72px) max(4vw,16px) 8px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
-.sec-h h2{font-size:clamp(22px,3vw,28px);margin:0}
-.sec-h span{font-size:13px;color:var(--soft);letter-spacing:.08em}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-a.app{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:26px 24px 22px;color:var(--ink);text-decoration:none;transition:box-shadow .15s,transform .15s}
-a.app:hover{box-shadow:0 14px 30px -18px rgba(20,33,61,.45);transform:translateY(-2px)}
-a.app:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-a.app .no{font:700 13px Pretendard,sans-serif;color:var(--gold);letter-spacing:.12em}
-a.app h3{font-size:22px;margin:8px 0 10px;line-height:1.3}
-a.app p{margin:0 0 20px;color:var(--soft);font-size:15px;flex:1}
-a.app ul{list-style:none;margin:0 0 20px;padding:0;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px}
-a.app li{border:1px solid var(--line);padding:2px 10px;border-radius:99px}
-a.app .more{font-weight:700;font-size:15px;color:var(--navy2);border-top:1px solid var(--line);padding-top:14px}
-@media(prefers-color-scheme:dark){a.app .more{color:#9fb3dc}a.app{border-top-color:var(--gold)}}
-.gl-pick{padding:0;margin:48px auto 0;max-width:none}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-.principles b{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:17px;margin-bottom:4px}
-.principles p{margin:0;font-size:14px;color:var(--soft)}
-#ad-home{max-width:1120px;margin:32px auto 0;padding:0 max(4vw,16px)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:24px max(4vw,16px) 40px;font-size:13px;color:var(--soft)}
-footer .in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer a{color:inherit}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:var(--ios-bg);color:var(--ios-label);font-size:16px;line-height:1.4;word-break:keep-all;letter-spacing:-.01em}
+.app-wrap{max-width:480px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 20px 0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 18px}
+.date{font-size:13px;font-weight:600;color:var(--ios-2);text-transform:uppercase;margin:0}
+h1{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:0;line-height:1.15}
+.me{width:38px;height:38px;border-radius:50%;background:url(/img/icon-192.png) center/cover;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.w{aspect-ratio:1;border-radius:24px;padding:14px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px -16px rgba(0,0,0,.5);border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+.w:active{transform:scale(.95)}
+.w small{font-size:12px;font-weight:700;opacity:.9;letter-spacing:0}
+.dday{background:linear-gradient(160deg,#5e5ce6,#bf5af2 60%,#ff375f)}
+.dday .n{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:auto}
+.dday .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:10px;overflow:hidden}
+.dday .bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.dday .p{font-size:11px;opacity:.85;margin-top:5px}
+.mission{background:linear-gradient(160deg,#ffd60a,#ff9f0a 55%,#ff453a)}
+.mission .e{font-size:40px;line-height:1;margin:6px 0 auto}
+.mission .t{font-size:15px;font-weight:700;line-height:1.3}
+.mission .tap{font-size:11px;opacity:.85;margin-top:4px}
+.mission.pop .e{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}100%{transform:none}}
+.bit{position:fixed;pointer-events:none;font-size:20px;z-index:99;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.sec{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.sec span{font-size:15px;font-weight:400;color:var(--ios-blue)}
+a.story{display:block;border-radius:24px;overflow:hidden;margin-bottom:22px;color:#fff;text-decoration:none;background:var(--ios-card);box-shadow:0 14px 34px -18px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.4,.6,1);animation:up .6s both cubic-bezier(.2,.9,.3,1)}
+a.story:nth-of-type(2){animation-delay:.08s}a.story:nth-of-type(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+a.story:active{transform:scale(.97)}
+.art{height:300px;position:relative;padding:20px;display:flex;flex-direction:column;overflow:hidden}
+.art .k{font-size:13px;font-weight:700;opacity:.85;text-transform:uppercase}
+.art h2{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.04em;margin:4px 0 0;max-width:9em;position:relative;z-index:1}
+.art .deco{position:absolute;right:-10px;bottom:-14px;font-size:120px;line-height:1;transform:rotate(-8deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+.a1{background:radial-gradient(120% 90% at 100% 100%,#ff2d92 0,transparent 60%),linear-gradient(160deg,#ffcc00,#ff6b2c)}
+.a2{background:radial-gradient(110% 80% at 0 100%,#64d2ff 0,transparent 60%),linear-gradient(160deg,#0a84ff,#5e5ce6)}
+.a3{background:radial-gradient(110% 80% at 100% 0,#ff375f 0,transparent 55%),linear-gradient(160deg,#1c1c3c,#3a1c71)}
+.grid9{position:absolute;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(3,34px);gap:6px}
+.grid9 i{height:34px;border-radius:9px;background:rgba(255,255,255,.28);animation:blink 2.4s infinite}
+.grid9 i:nth-child(5){background:#fff}
+.grid9 i:nth-child(2n){animation-delay:.4s}.grid9 i:nth-child(3n){animation-delay:.9s}
+@keyframes blink{50%{background:rgba(255,255,255,.6)}}
+.bar2{display:flex;align-items:center;gap:12px;padding:12px 16px;background:light-dark(rgba(255,255,255,.95),#1c1c1e);color:var(--ios-label)}
+.bar2 .ic{width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:24px}
+.bar2 b{display:block;font-size:15px;font-weight:600}.bar2 small{display:block;font-size:12px;color:var(--ios-2)}
+.bar2 div{flex:1}
+.pill{background:light-dark(#eef0f5,#2c2c2e);color:var(--ios-blue);font-weight:700;font-size:15px;padding:6px 18px;border-radius:99px}
+.gl-pick{padding:0;margin:6px 0 26px}
+.gl-pick .cap{display:none}
+.list{background:var(--ios-card);border-radius:20px;overflow:hidden;margin-bottom:24px}
+.list a{display:flex;align-items:center;gap:12px;padding:10px 16px;color:inherit;text-decoration:none}
+.list a+a{border-top:.5px solid var(--ios-sep);margin-left:72px;padding-left:0}
+.list a:active{background:light-dark(#e5e5ea,#2c2c2e)}
+.list .ic{width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:24px}
+.list div{flex:1}.list b{display:block;font-size:16px;font-weight:600}.list small{color:var(--ios-2);font-size:13px}
+.a2h{display:none;background:var(--ios-card);border-radius:20px;padding:14px 16px;margin-bottom:24px;font-size:14px;align-items:center;gap:12px}
+.a2h img{width:44px;height:44px;border-radius:11px}
+.a2h b{display:block;font-size:15px}.a2h span{color:var(--ios-2);font-size:13px}
+.a2h button{margin-left:auto;border:0;background:none;color:var(--ios-2);font-size:20px;cursor:pointer;padding:4px 8px}
+.foot{text-align:center;font-size:12px;color:var(--ios-2);padding:8px 0 24px}.foot a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="gl-nav"><div class="in"><a class="brand" href="/" aria-current="page">갓생 랩<small>GODSAENG LAB</small></a><nav aria-label="사이트 메뉴"><a href="/test/">갓생 유형 테스트</a><a href="/mandalart/">만다라트 메이커</a><a href="/class-movie/">우리 반 시네마</a></nav></div></div>
-<header class="hero"><div class="in">
-<p class="eyebrow">2027 NEW YEAR TOOLKIT</p>
-<h1>새해 계획을 세우고 기록하는 무료 웹 도구</h1>
-<p class="lead">성향 진단부터 목표 설계, 1년 기록 정리까지. 설치나 회원가입 없이 브라우저에서 바로 사용할 수 있습니다.</p>
-<div class="facts"><span><b>3종</b>웹 도구</span><span><b>무료</b>회원가입 불필요</span><span><b>개인정보 미수집</b>입력 내용은 내 기기에만 저장</span></div>
-</div></header>
-<main>
-<div class="sec-h"><h2>도구 안내</h2><span>TOOLS</span></div>
-<div class="apps">
-<a class="app" href="test/"><span class="no">01</span><h3>2027 갓생 유형 테스트</h3><p>12개 문항으로 생활 리듬, 계획 방식, 협업 성향을 분석해 8가지 유형과 맞춤 새해 루틴을 제안합니다.</p><ul><li>12문항</li><li>결과 이미지 저장</li></ul><span class="more">테스트 시작하기 →</span></a>
-<a class="app" href="mandalart/"><span class="no">02</span><h3>2027 만다라트 메이커</h3><p>핵심 목표 하나를 세부 목표 8개, 실천 과제 64개로 구조화하고 배경화면 이미지로 저장합니다.</p><ul><li>9×9 계획표</li><li>자동 저장</li></ul><span class="more">목표판 만들기 →</span></a>
-<a class="app" href="class-movie/"><span class="no">03</span><h3>우리 반 시네마</h3><p>1년간의 학급 사진을 월별로 정리하고 음악과 엔딩 크레딧을 더해 추억 영상으로 제작합니다.</p><ul><li>사진 기기 내 처리</li><li>MP4 저장</li></ul><span class="more">영상 만들기 →</span></a>
+<div class="app-wrap">
+<div class="top"><div><p class="date" id="date">투데이</p><h1>갓생 랩</h1></div><div class="me" role="img" aria-label="갓생 랩"></div></div>
+
+<div class="a2h" id="a2h"><img src="/img/icon-192.png" alt=""><div><b>홈 화면에 추가하기</b><span>공유 버튼 → ‘홈 화면에 추가’를 누르면 진짜 앱처럼 열려요</span></div><button aria-label="닫기" id="a2hx">×</button></div>
+
+<div class="widgets">
+<div class="w dday" role="group" aria-label="2027 디데이"><small>2027까지</small><div class="n" id="dn">D-?</div><div class="bar"><i id="db"></i></div><div class="p" id="dp"></div></div>
+<button class="w mission" id="mission" aria-live="polite"><small>오늘의 갓생 미션</small><div class="e" id="me">🔥</div><div class="t" id="mt">물 한 잔 원샷하기</div><div class="tap">탭해서 다시 뽑기</div></button>
 </div>
-<aside class="gl-pick" aria-label="추천 상품"><div class="box">
-<div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="22" height="22" rx="2"/><path d="M15 4v22M4 15h22"/><circle cx="9.5" cy="9.5" r="1.6"/><circle cx="20.5" cy="20.5" r="1.6"/></svg></div>
-<div><div class="lbl">RECOMMENDED · 겨울 준비</div><h3>국내생산 3중 단열 뽁뽁이</h3><p>창문 단열로 외풍을 줄이고 난방비를 아끼는 겨울 필수품. 게시 시점 가격 9,680원 (변동 가능)</p></div>
-<a class="go" href="https://link.coupang.com/a/jDcCz1twaq" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>
+
+<h2 class="sec">오늘의 앱</h2>
+<a class="story" href="test/"><div class="art a1"><span class="k">지금 인기 1위</span><h2>나는 어떤 갓생러일까?</h2><span class="deco" aria-hidden="true">🌅</span></div>
+<div class="bar2"><span class="ic" style="background:linear-gradient(135deg,#ffcc00,#ff6b2c)">🔥</span><div><b>2027 갓생 유형 테스트</b><small>12문항 · 1분 · 8가지 유형</small></div><span class="pill">열기</span></div></a>
+<a class="story" href="mandalart/"><div class="art a2"><span class="k">목표 설계</span><h2>목표 하나를 64개 실천으로</h2><div class="grid9" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bar2"><span class="ic" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">🎯</span><div><b>2027 만다라트 메이커</b><small>9×9 계획표 · 배경화면 저장</small></div><span class="pill">열기</span></div></a>
+<a class="story" href="class-movie/"><div class="art a3"><span class="k">선생님 추천</span><h2>우리 반 1년을 한 편의 영화로</h2><span class="deco" aria-hidden="true">🎬</span></div>
+<div class="bar2"><span class="ic" style="background:linear-gradient(135deg,#3a1c71,#ff375f)">🎞️</span><div><b>우리 반 시네마</b><small>사진 넣으면 추억 영상 완성</small></div><span class="pill">열기</span></div></a>
+
+<h2 class="sec">오늘의 추천템</h2>
+<aside class="gl-pick" aria-label="추천 상품"><p class="cap">오늘의 추천템</p><div class="box">
+<div class="ico" aria-hidden="true">❄️</div>
+<div><h3>창문 3중 단열 뽁뽁이</h3><p>국내생산 · 외풍 차단 · 난방비 절약<br><b>9,680원</b> · 가격은 변동될 수 있어요</p></div>
+<a class="go" href="https://link.coupang.com/a/jDcCz1twaq" target="_blank" rel="sponsored noopener">보기</a>
 <p class="dis">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div></aside>
-<div class="principles">
-<div><b>설치 없이 바로</b><p>모든 도구는 웹 브라우저에서 즉시 실행됩니다.</p></div>
-<div><b>내 기기에만 저장</b><p>입력 내용과 사진은 서버로 전송되지 않습니다.</p></div>
-<div><b>완전 무료</b><p>모든 기능을 비용 없이 이용할 수 있습니다.</p></div>
+
+<h2 class="sec">모든 앱</h2>
+<div class="list">
+<a href="test/"><span class="ic" style="background:linear-gradient(135deg,#ffcc00,#ff6b2c)">🔥</span><div><b>갓생 유형 테스트</b><small>나의 새해 루틴 찾기</small></div><span class="pill">열기</span></a>
+<a href="mandalart/"><span class="ic" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">🎯</span><div><b>만다라트 메이커</b><small>목표판 만들고 저장</small></div><span class="pill">열기</span></a>
+<a href="class-movie/"><span class="ic" style="background:linear-gradient(135deg,#3a1c71,#ff375f)">🎞️</span><div><b>우리 반 시네마</b><small>학급 추억 영상</small></div><span class="pill">열기</span></a>
 </div>
-</main>
 <div id="ad-home" class="ad-slot"></div>
-<footer><div class="in"><span>© 2027 갓생 랩</span><span><a href="privacy.html">개인정보처리방침</a></span></div></footer>
+<p class="foot">모든 입력은 내 기기에만 저장돼요 · <a href="privacy.html">개인정보처리방침</a></p>
+</div>
+<nav class="ios-tab" aria-label="탭 메뉴"><div class="in"><a href="/" aria-current="page"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M14 2l2.6 7.4L24 12l-7.4 2.6L14 22l-2.6-7.4L4 12l7.4-2.6z"/><circle cx="22.5" cy="21.5" r="2.5"/></svg><span>투데이</span></a><a href="/test/"><svg viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="9" r="5.5"/><path d="M3.5 25c.8-6 5-9 10.5-9s9.7 3 10.5 9z"/></svg><span>테스트</span></a><a href="/mandalart/"><svg viewBox="0 0 28 28" fill="currentColor"><rect x="3" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="3" width="6.5" height="6.5" rx="1.8"/><rect x="3" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="10.75" width="6.5" height="6.5" rx="1.8"/><rect x="3" y="18.5" width="6.5" height="6.5" rx="1.8"/><rect x="10.75" y="18.5" width="6.5" height="6.5" rx="1.8"/><rect x="18.5" y="18.5" width="6.5" height="6.5" rx="1.8"/></svg><span>만다라트</span></a><a href="/class-movie/"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M4 6.5A2.5 2.5 0 016.5 4h15A2.5 2.5 0 0124 6.5v15a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 014 21.5zM11.5 9.5v9l7-4.5z" fill-rule="evenodd"/></svg><span>시네마</span></a></div></nav>
+<script>
+const now=new Date();
+document.getElementById('date').textContent=now.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+const y=now.getFullYear(),target=new Date(y<2027?2027:y+1,0,1),start=new Date(target.getFullYear()-1,0,1);
+const left=Math.ceil((target-now)/864e5);
+document.getElementById('dn').textContent='D-'+left;
+const pct=Math.min(100,Math.round((now-start)/(target-start)*100));
+document.getElementById('db').style.width=pct+'%';
+document.getElementById('dp').textContent=(target.getFullYear()-1)+'년 '+pct+'% 지남';
+if(target.getFullYear()>2027)document.querySelector('.dday small').textContent=target.getFullYear()+'까지';
+const M=[['🔥','물 한 잔 원샷하기'],['📵','10분 폰 없이 멍때리기'],['🧹','책상 위 3개 치우기'],['🚶','엘리베이터 대신 계단'],['📖','책 5쪽 읽기'],['🙏','고마운 사람에게 카톡'],['🧘','스트레칭 3분'],['🛏️','이불 각 잡고 개기'],['✍️','오늘 할 일 3개 적기'],['🥗','채소 한 접시 먹기'],['💸','안 쓰는 구독 하나 해지'],['😴','오늘은 30분 일찍 자기'],['🎧','좋아하는 노래 크게 듣기'],['📸','오늘 하늘 사진 찍기']];
+const mb=document.getElementById('mission');let last=-1;
+function pick(burst){let i;do{i=Math.floor(Math.random()*M.length)}while(i===last);last=i;
+document.getElementById('me').textContent=M[i][0];document.getElementById('mt').textContent=M[i][1];
+mb.classList.remove('pop');void mb.offsetWidth;mb.classList.add('pop');
+if(burst&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=mb.getBoundingClientRect();
+for(let k=0;k<10;k++){const s=document.createElement('span');s.className='bit';s.textContent=['✨','⭐','💛','🎉'][k%4];
+s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';const a=Math.random()*6.28,d=60+Math.random()*70;
+s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.setProperty('--r',(Math.random()*360)+'deg');
+document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}}
+pick(false);mb.onclick=()=>{pick(true);navigator.vibrate&&navigator.vibrate(10)};
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone&&/iPhone|iPad|Android/i.test(navigator.userAgent)&&!localStorage.getItem('a2h-x'))document.getElementById('a2h').style.display='flex';
+document.getElementById('a2hx').onclick=()=>{localStorage.setItem('a2h-x',1);document.getElementById('a2h').style.display='none'};
+</script>
 </body>
 </html>
