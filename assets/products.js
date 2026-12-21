@@ -9,7 +9,7 @@ window.GL_DISCLOSURE='이 포스팅은 쿠팡 파트너스 활동의 일환으�
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const card=p=>`<a class="pc" href="${esc(p.url)}" target="_blank" rel="sponsored noopener" data-name="${esc(p.name+' '+p.note+' '+p.cat)}">
 <div class="pc-img"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${p.badge?`<span class="pc-badge">${esc(p.badge)}</span>`:''}</div>
-<div class="pc-body"><b>${esc(p.name)}</b><small>${esc(p.note)}</small>${p.price?`<span class="pc-price">${esc(p.price)}</span>`:''}</div></a>`;
+<div class="pc-body"><b>${esc(p.name)}</b><small>${esc(p.note)}</small>${p.price?`<span class="pc-price">${esc(p.price)}</span>`:'<span class="pc-price" style="color:var(--g-blue)">쿠팡에서 가격 보기 ›</span>'}</div></a>`;
  window.GL_card=card;
  document.querySelectorAll('[data-gl-picks]').forEach(el=>{
   const list=window.GL_PRODUCTS.slice(0,+el.dataset.glPicks||4);
