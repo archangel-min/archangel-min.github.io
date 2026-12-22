@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자취 겨울 생존력 테스트</title>
+<meta name="description" content="10문항으로 알아보는 나의 자취 겨울 생존 레벨. 난방비, 보일러, 외풍, 혼밥까지 체크하고 레벨별 겨울나기 꿀팁 받기.">
+<meta property="og:type" content="website"><meta property="og:title" content="자취 겨울 생존력 테스트 🥶"><meta property="og:description" content="10문항, 30초. 이번 겨울 나는 살아남을 수 있을까?"><meta property="og:url" content="https://archangel-min.github.io/survive/"><meta property="og:image" content="https://archangel-min.github.io/img/og-survive.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--g-bg);color:var(--g-ink);font-size:16px;line-height:1.5;word-break:keep-all;letter-spacing:-.01em}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 24px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.2}
+.hero{margin:14px 0 0;border-radius:28px;padding:34px 24px 28px;color:#fff;background:linear-gradient(140deg,#5ac8fa,#0a84ff 50%,#5e5ce6);text-align:center;position:relative;overflow:hidden}
+.hero .big{font-size:64px;line-height:1;margin-bottom:10px}
+.hero h1{font-size:32px}
+.hero p{margin:10px 0 22px;font-size:16px;opacity:.92}
+.hero small{display:block;margin-top:12px;font-size:13px;opacity:.85}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.35;animation:fall 9s linear infinite}
+@keyframes fall{to{background-position:0 460px,13px 307px}}
+button{font:inherit;cursor:pointer;border:0}
+.cta{background:#fff;color:#0a84ff;font-weight:800;font-size:17px;padding:14px 34px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4);transition:transform .15s}
+.cta:active{transform:scale(.95)}
+#quiz,#result{display:none}
+.qcard{background:var(--g-card);border-radius:24px;padding:24px 20px;margin-top:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.prog{height:8px;background:var(--g-line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ac8fa,#0a84ff);transition:width .3s}
+.qno{color:var(--g-2);font-weight:600;font-size:14px;margin:10px 0 4px}
+.qcard h2{font-size:24px;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;background:light-dark(#f2f2f7,#2c2c2e);color:var(--g-ink);padding:15px 18px;border-radius:16px;font-size:16px;font-weight:600;transition:transform .12s,background .15s}
+.opts button:active{transform:scale(.97)}
+@media(hover:hover){.opts button:hover{background:light-dark(#e5e5ea,#3a3a3c)}}
+.res{background:var(--g-card);border-radius:28px;overflow:hidden;margin-top:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.res .top{padding:30px 22px 24px;text-align:center;color:#fff}
+.res .lv{display:inline-block;background:rgba(255,255,255,.25);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.res .em{font-size:72px;line-height:1;margin:14px 0 8px}
+.res h2{font-size:30px}
+.res .pct{margin:8px 0 0;font-size:15px;opacity:.92}
+.meter{height:12px;background:rgba(255,255,255,.3);border-radius:9px;margin:16px auto 0;max-width:300px;overflow:hidden}
+.meter i{display:block;height:100%;background:#fff;border-radius:9px}
+.res .body{padding:22px}
+.res .body p{margin:0 0 14px}
+.res h3{font-size:18px;margin:18px 0 8px}
+.tips{margin:0;padding-left:20px}.tips li{margin:4px 0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btns button{padding:14px;border-radius:99px;font-weight:700;font-size:15px}
+.b1{background:var(--g-blue);color:#fff}.b2{background:light-dark(#f2f2f7,#2c2c2e);color:var(--g-ink)}
+.b3{grid-column:1/-1;background:none;color:var(--g-blue);font-weight:600}
+.levels{display:grid;gap:8px;margin-top:22px}
+.levels div{display:flex;gap:12px;align-items:center;background:var(--g-card);border-radius:16px;padding:12px 14px}
+.levels span{font-size:28px}.levels b{display:block;font-size:15px}.levels small{color:var(--g-2);font-size:13px}
+footer{text-align:center;font-size:12px;color:var(--g-2);padding:24px 16px calc(28px + env(safe-area-inset-bottom));line-height:1.6}footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ios-nav"><div class="in"><a class="back" href="/"><svg viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2.5 10.5 11 19"/></svg>홈</a><b>겨울 생존력 테스트</b><span></span></div></div>
+<main class="wrap">
+<section id="intro">
+ <div class="hero"><div class="snow"></div>
+  <div class="big">🥶</div>
+  <h1>자취 겨울<br>생존력 테스트</h1>
+  <p>보일러, 난방비, 외풍, 혼밥까지.<br>이번 겨울, 나는 살아남을 수 있을까?</p>
+  <button class="cta" id="start">테스트 시작</button>
+  <small>10문항 · 30초 · 결과 이미지 저장</small>
+ </div>
+ <div class="levels" id="levels"></div>
+</section>
+<section id="quiz"><div class="qcard">
+ <div class="prog"><i id="bar"></i></div>
+ <div class="qno" id="qno"></div>
+ <h2 id="qt"></h2>
+ <div class="opts" id="opts"></div>
+</div></section>
+<section id="result"></section>
+</main>
+<div data-gl-picks="4"></div>
+<script src="/assets/products.js" defer></script>
+<footer><a href="/">다른 앱 보기</a> · <a href="/privacy.html">개인정보처리방침</a><br>재미로 보는 테스트예요. 난방기구는 꼭 안전 수칙을 지켜 사용하세요.</footer>
+<div id="toast" role="status"></div>
+<script>
+{
+const Q=[
+ ['아침에 일어났는데 방 안 공기가 차갑다. 나는?',[['보일러 예약을 걸어 둬서 이미 따뜻함',3],['이불 속에서 폰으로 보일러 켬',2],['일단 이불 밖으로 안 나감',1],['입김 나오는 거 보고 겨울 실감함',0]]],
+ ['창문 외풍 대책은?',[['뽁뽁이·문풍지 이미 붙임',3],['커튼은 쳐 둠',2],['이번 주말에 붙일 예정(3주째)',1],['외풍이 뭔데… 그냥 춥던데',0]]],
+ ['이번 달 가스비 고지서를 봤다',[['예상 범위 안, 계획대로',3],['조금 놀랐지만 괜찮음',2],['눈 감고 납부함',1],['아직 안 열어 봄 (무서움)',0]]],
+ ['잠잘 때 나의 난방템은?',[['전기요·온수매트 타이머까지 세팅',3],['두꺼운 극세사 이불',2],['수면양말 하나로 버팀',1],['패딩 입고 잠',0]]],
+ ['영하 10도, 수도가 얼까 걱정된다면?',[['외출 전 물 살짝 틀어 두기 알고 있음',3],['계량기함에 헌 옷 넣어 둠',2],['얼면 그때 생각함',1],['수도가 얼 수도 있어…?',0]]],
+ ['퇴근(하교) 후 저녁 메뉴는?',[['미리 끓여 둔 국 데워 먹음',3],['간단히 계란·라면 요리',2],['편의점 도시락',1],['배달 최소주문 맞추느라 2인분',0]]],
+ ['감기 기운이 느껴질 때',[['상비약·체온계 다 있음',3],['쌍화탕 하나는 있음',2],['따뜻한 물 마시고 잠',1],['약국 갈 기운도 없음',0]]],
+ ['샤워하러 가기 전 마음가짐',[['욕실 미리 데워 두고 반신욕',3],['온수 먼저 틀어 놓고 들어감',2],['마음의 준비 3분 필요',1],['내일 아침에 씻자…',0]]],
+ ['겨울 옷장 상태는?',[['내복·히트텍·롱패딩 풀세트',3],['롱패딩 하나로 버팀',2],['얇은 거 여러 겹',1],['가을 옷으로 버티는 중',0]]],
+ ['주말에 눈이 펑펑 온다면?',[['따뜻한 방에서 귤 까며 넷플릭스',3],['장 봐 두고 집콕',2],['배달 늦을까 봐 불안',1],['장 안 봐서 굶을 위기',0]]]
+];
+const L=[
+ {min:27,lv:'LEVEL 5',em:'🐻‍❄️',name:'북극곰급 생존 마스터',c:'#0a84ff,#5e5ce6',d:'이 정도면 자취 겨울 고인물. 친구들이 겨울나기 비법을 물어보러 오는 사람이에요.',tips:['남는 뽁뽁이·핫팩은 친구에게 나눔하면 인기 폭발','난방비 절약 노하우를 기록해 두면 내년이 더 편해요','가끔은 밖에 나가 햇볕도 쬐기']},
+ {min:21,lv:'LEVEL 4',em:'🦊',name:'따뜻한 여우형',c:'#ff9f0a,#ff375f',d:'대부분 준비가 끝났어요. 한두 군데만 보완하면 완벽한 겨울!',tips:['아직 외풍이 있다면 창문 뽁뽁이부터','잘 때 전기요는 타이머를 꼭 켜기','상비약 유통기한 한 번 확인하기']},
+ {min:14,lv:'LEVEL 3',em:'🐧',name:'버티는 펭귄형',c:'#30b0c7,#0a84ff',d:'춥긴 한데 어찌어찌 버티는 중. 작은 투자 하나로 체감 온도가 확 달라질 수 있어요.',tips:['창문 외풍 막기가 가성비 1등','보일러는 껐다 켜기보다 외출 모드가 유리할 때가 많아요','국 한 솥 끓여 두면 일주일이 편해요']},
+ {min:7,lv:'LEVEL 2',em:'🐿️',name:'덜덜 떠는 다람쥐형',c:'#64d2ff,#5856d6',d:'이불 밖은 위험해… 지금 상태라면 이번 겨울이 길게 느껴질 거예요.',tips:['오늘 당장 뽁뽁이 주문하기','수도 동파 대비: 한파 때 물 살짝 틀어 두기','편의점 대신 장보기 한 번이면 식비도 절약']},
+ {min:0,lv:'LEVEL 1',em:'🧊',name:'얼어붙은 아이스형',c:'#8e8e93,#3a3a3c',d:'긴급 상황! 지금 이 화면을 본 게 행운이에요. 아래 꿀팁부터 하나씩 시작해 봐요.',tips:['외풍 막기 + 전기요, 이 두 개만 해도 다른 세상','가스비 고지서는 꼭 열어 보기 (계획이 생겨요)','감기약·체온계 미리 사 두기']}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('levels').innerHTML=L.map(l=>`<div><span>${l.em}</span><p style="margin:0"><b>${l.lv} ${esc(l.name)}</b><small>${esc(l.d.split('.')[0])}</small></p></div>`).join('');
+let i=0,score=0;
+function show(){
+ const [q,os]=Q[i];$('bar').style.width=(i/Q.length*100)+'%';
+ $('qno').textContent=`Q${i+1} / ${Q.length}`;$('qt').textContent=q;
+ const sh=os.map((o,k)=>[o,k]).sort(()=>Math.random()-.5);
+ $('opts').innerHTML=sh.map(([o])=>`<button data-s="${o[1]}">${esc(o[0])}</button>`).join('');
+}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;score+=+b.dataset.s;i++;if(i<Q.length)show();else done()};
+$('start').onclick=()=>{i=0;score=0;$('intro').style.display='none';$('result').style.display='none';$('quiz').style.display='block';show();scrollTo(0,0)};
+function lvOf(s){return L.find(l=>s>=l.min)}
+function done(){
+ const l=lvOf(score),pct=Math.round(score/30*100);
+ $('quiz').style.display='none';const r=$('result');r.style.display='block';
+ r.innerHTML=`<div class="res"><div class="top" style="background:linear-gradient(140deg,${l.c})"><span class="lv">${l.lv}</span><div class="em">${l.em}</div><h2>${esc(l.name)}</h2><p class="pct">겨울 생존력 ${pct}%</p><div class="meter"><i style="width:${pct}%"></i></div></div>
+ <div class="body"><p>${esc(l.d)}</p><h3>이번 겨울 처방전</h3><ul class="tips">${l.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div class="btns"><button class="b1" id="save">결과 이미지 저장</button><button class="b2" id="share">친구에게 공유</button><button class="b3" id="again">다시 하기</button></div></div></div>`;
+ $('save').onclick=()=>saveImg(l,pct);$('share').onclick=share;$('again').onclick=$('start').onclick;scrollTo(0,0);
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
+async function share(){const d={title:'자취 겨울 생존력 테스트',text:'나 이번 겨울 살아남을 수 있을까? 🥶',url:location.origin+location.pathname};
+ if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(d.url);toast('링크를 복사했어요')}catch(e){toast(d.url)}}}
+function saveImg(l,pct){
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const [a,b]=l.c.split(','),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<70;k++){x.beginPath();x.arc((k*197)%W,(k*311)%H,3+(k%4),0,7);x.fill()}
+ const F='-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Pretendard,sans-serif';x.textAlign='center';x.fillStyle='#fff';
+ x.font=`700 44px ${F}`;x.fillText('자취 겨울 생존력 테스트',W/2,150);
+ x.font=`260px ${F}`;x.fillText(l.em,W/2,520);
+ x.font=`800 54px ${F}`;x.fillText(l.lv,W/2,650);x.font=`800 88px ${F}`;x.fillText(l.name,W/2,770);
+ x.font=`600 48px ${F}`;x.fillText(`겨울 생존력 ${pct}%`,W/2,880);
+ x.fillStyle='rgba(255,255,255,.3)';x.fillRect(240,920,600,28);x.fillStyle='#fff';x.fillRect(240,920,600*pct/100,28);
+ x.font=`500 36px ${F}`;x.fillText('archangel-min.github.io/survive',W/2,1260);
+ cv.toBlob(bl=>{const u=URL.createObjectURL(bl),A=document.createElement('a');A.href=u;A.download='겨울생존력_'+l.lv.replace(' ','')+'.png';A.click();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('이미지를 저장했어요')},'image/png');
+}
+}
+</script>
+</body>
+</html>
