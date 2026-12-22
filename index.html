@@ -106,7 +106,7 @@ footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px +
 <script>
 const P=GL_PRODUCTS,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f=P.find(p=>p.featured);
-if(f)document.getElementById('hero').innerHTML=`<a class="hero" href="${esc(f.url)}" target="_blank" rel="sponsored noopener"><div class="tx">${f.badge?`<span class="bdg">${esc(f.badge)}</span>`:''}<h2>겨울에 창문<br>그냥 두는 사람,<br>당장 멈추세요.</h2><p class="nm">${esc(f.name)}</p><p class="pr">${esc(f.price)}</p><div class="ctas"><span class="btn-b">구매하기</span><span class="lnk">쿠팡에서 보기 ›</span></div></div><img src="${esc(f.img)}" alt="${esc(f.name)}"></a>`;
+if(f)document.getElementById('hero').innerHTML=`<a class="hero" href="${esc(f.url)}" target="_blank" rel="sponsored noopener"><div class="tx">${f.badge?`<span class="bdg">${esc(f.badge)}</span>`:''}<h2>겨울에 창문<br>그냥 두는 사람,<br>당장 멈추세요.</h2><p class="nm">${esc(f.name)}</p>${f.price?`<p class="pr">${esc(f.price)}</p>`:'<div style="height:14px"></div>'}<div class="ctas"><span class="btn-b">구매하기</span><span class="lnk">쿠팡에서 보기 ›</span></div></div><img src="${esc(f.img)}" alt="${esc(f.name)}"></a>`;
 const cats=['전체',...new Set(P.map(p=>p.cat))];let cat='전체';
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 function render(){const k=q.value.trim().toLowerCase();
@@ -118,7 +118,7 @@ function render(){const k=q.value.trim().toLowerCase();
 document.getElementById('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;render()}};
 q.oninput=()=>{render();if(q.value)document.getElementById('shop').scrollIntoView({block:'start',behavior:'smooth'})};
 render();
-document.getElementById('dis').textContent=GL_DISCLOSURE+' 가격은 게시 시점 기준이며 변동될 수 있어요.';
+document.getElementById('dis').textContent=GL_DISCLOSURE;
 document.getElementById('share').onclick=async()=>{const d={title:'갓생 랩',url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(location.href);alert('링크를 복사했어요')}};
 const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!sa&&/iPhone|iPad|Android/i.test(navigator.userAgent)&&!localStorage.getItem('a2h-x'))document.getElementById('a2h').style.display='flex';
