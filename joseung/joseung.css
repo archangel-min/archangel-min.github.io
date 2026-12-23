@@ -1,7 +1,7 @@
 /* 저승 입국심사: 단청의 뇌록·장단, 부적의 괴황지·경면주사 색을 쓴다 */
-@font-face{font-family:Yeon;src:url(yeon.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Plex;font-weight:500;src:url(plex5.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Plex;font-weight:700;src:url(plex7.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yeon;src:url(/assets/fonts/yeon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:500;src:url(/assets/fonts/plex5.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:700;src:url(/assets/fonts/plex7.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--nok:#17594f;--nok2:#0e4039;--jang:#e2452b;--hwang:#f6cf4a;--hwang2:#e8b52c;--ink:#1d130d;--paper:#fff6d6}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
