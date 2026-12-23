@@ -63,6 +63,9 @@ body{background:var(--g-bg);color:var(--g-ink);font-size:16px;line-height:1.45;w
 .a2h img{width:40px;height:40px;border-radius:10px}.a2h b{display:block;color:var(--g-ink);font-size:14px}
 .a2h button{margin-left:auto;border:0;background:none;color:var(--g-2);font-size:20px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px + env(safe-area-inset-bottom))}footer a{color:inherit}
+.jo{display:grid;grid-template-columns:1fr 150px;align-items:end;background:#f6cf4a;color:#1d130d;border-radius:28px;overflow:hidden;text-decoration:none;margin-bottom:26px;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
+.jo:active{transform:scale(.98)}.jo div{padding:24px 0 24px 22px}.jo h2{font:400 44px/1 Yeon,serif;color:#b3200f;margin:0 0 10px}.jo p{margin:0 0 14px;font-size:15px}.jo b{display:inline-block;background:#1d130d;color:#fff;padding:9px 18px;border-radius:99px;font-size:15px}.jo img{display:block;width:190px;margin-left:-22px}
+@font-face{font-family:Yeon;src:url(/joseung/yeon.woff2) format("woff2");font-display:swap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -79,6 +82,8 @@ footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px +
 
 <div class="a2h" id="a2h"><img src="/img/icon-192.png" alt=""><div><b>홈 화면에 추가해 두세요</b>공유 → ‘홈 화면에 추가’하면 앱처럼 열려요</div><button aria-label="닫기" id="a2hx">×</button></div>
 
+<a class="jo" href="joseung/"><div><h2>저승<br>입국심사</h2><p>동명이인을 잘못 데려왔답니다. 염라대왕을 통과하고 돌아오세요.</p><b>심사 받기</b></div><img src="/joseung/king.svg" alt=""></a>
+
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="찾는 꿀템을 검색해 보세요" aria-label="상품 검색"></label>
 
 <div id="hero"></div>
@@ -94,6 +99,7 @@ footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px +
 <section id="apps">
 <div class="sec"><h2>무료 갓생 앱</h2><span>설치·가입 없이 바로</span></div>
 <div class="links">
+<a href="joseung/"><span class="ic" style="background:#e2452b">👹</span><div><b>저승 입국심사</b><small>죄목, 환생, 2027 운세, 친구 궁합까지 2분</small></div><span class="chev">›</span></a>
 <a href="test/"><span class="ic" style="background:linear-gradient(135deg,#ffcc00,#ff6b2c)">🔥</span><div><b>2027 갓생 유형 테스트</b><small>12문항으로 찾는 나의 새해 루틴</small></div><span class="chev">›</span></a>
 <a href="mandalart/"><span class="ic" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">🎯</span><div><b>만다라트 메이커</b><small>목표판 만들고 배경화면 저장</small></div><span class="chev">›</span></a>
 <a href="survive/"><span class="ic" style="background:linear-gradient(135deg,#5ac8fa,#5e5ce6)">🥶</span><div><b>자취 겨울 생존력 테스트</b><small>10문항으로 보는 나의 겨울나기 레벨</small></div><span class="chev">›</span></a>
