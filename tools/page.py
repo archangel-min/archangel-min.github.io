@@ -30,6 +30,7 @@ for k,(t,d,o,c,f) in PAGES.items():
 <script src="/assets/play.js"></script>
 <script src="app.js"></script>
 <script src="/assets/products.js" defer></script>
+<script src="/assets/visit.js" defer></script>
 </body>
 </html>
 ''')
