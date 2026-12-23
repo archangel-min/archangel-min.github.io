@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>갓생 랩 · 살림 꿀템과 갓생 앱</title>
-<meta name="description" content="직접 골라 둔 살림 꿀템과 새해 갓생을 위한 무료 앱 모음.">
-<meta property="og:type" content="website"><meta property="og:title" content="갓생 랩"><meta property="og:description" content="직접 골라 둔 살림 꿀템과 새해 갓생을 위한 무료 앱 모음"><meta property="og:image" content="https://archangel-min.github.io/img/og-test.png">
+<title>갓생 랩 · 신박한 놀거리와 살림 꿀템</title>
+<meta name="description" content="저승 입국심사, 궁합 폭탄, 동물 아이큐 대전, 도깨비 전당포. 신박한 놀거리와 살림 꿀템.">
+<meta property="og:type" content="website"><meta property="og:title" content="갓생 랩"><meta property="og:description" content="저승 입국심사, 궁합 폭탄, 동물 아이큐 대전, 도깨비 전당포. 신박한 놀거리와 살림 꿀템"><meta property="og:image" content="https://archangel-min.github.io/img/og-joseung.png">
 <meta name="theme-color" content="#f5f5f7">
 <link rel="icon" href="/img/icon-192.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -63,9 +63,16 @@ body{background:var(--g-bg);color:var(--g-ink);font-size:16px;line-height:1.45;w
 .a2h img{width:40px;height:40px;border-radius:10px}.a2h b{display:block;color:var(--g-ink);font-size:14px}
 .a2h button{margin-left:auto;border:0;background:none;color:var(--g-2);font-size:20px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px + env(safe-area-inset-bottom))}footer a{color:inherit}
-.jo{display:grid;grid-template-columns:1fr 150px;align-items:end;background:#f6cf4a;color:#1d130d;border-radius:28px;overflow:hidden;text-decoration:none;margin-bottom:26px;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
-.jo:active{transform:scale(.98)}.jo div{padding:24px 0 24px 22px}.jo h2{font:400 44px/1 Yeon,serif;color:#b3200f;margin:0 0 10px}.jo p{margin:0 0 14px;font-size:15px}.jo b{display:inline-block;background:#1d130d;color:#fff;padding:9px 18px;border-radius:99px;font-size:15px}.jo img{display:block;width:190px;margin-left:-22px}
-@font-face{font-family:Yeon;src:url(/joseung/yeon.woff2) format("woff2");font-display:swap}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.play a{position:relative;display:block;height:272px;border-radius:24px;overflow:hidden;text-decoration:none;padding:18px 16px;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
+.play a:active{transform:scale(.97)}.play h3{font-weight:400;margin:0 0 6px;line-height:1}.play p{margin:0;font-size:14px;line-height:1.4;font-weight:600}
+.play img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:block}
+.play .p1{grid-column:1/-1;height:250px;background:#f6cf4a;color:#1d130d;padding:24px 22px}.p1 h3{font:400 52px/1 Yeon,serif;color:#b3200f}.p1 p{max-width:11em}.play .p1 img{left:auto;right:-26px;transform:none;height:210px}
+.p2{background:#ff4f79;color:#1a0b2e}.p2 h3{font:400 40px/1 BHS,sans-serif;letter-spacing:-.03em}.p2 img{width:140px;bottom:10px!important}
+.p3{background:#9fdcff;color:#12263f}.p3 h3{font:400 33px/1 Jua,sans-serif;letter-spacing:-.03em}.p3 img{width:134px;bottom:-14px!important}
+.play .p4{grid-column:1/-1;height:230px;background:#4d1a63;color:#fff;padding:22px}.p4 h3{font:400 68px/.8 Dokdo,serif;letter-spacing:-.09em;color:#ffd23f}.p4 p{max-width:9em}.play .p4 img{left:auto;right:-14px;transform:none;height:216px}
+@font-face{font-family:BHS;src:url(/assets/fonts/bhs.woff2) format("woff2");font-display:swap}@font-face{font-family:Jua;src:url(/assets/fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:Dokdo;src:url(/assets/fonts/dokdo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yeon;src:url(/assets/fonts/yeon.woff2) format("woff2");font-display:swap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,13 +83,18 @@ footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px +
 <button class="share" id="share" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
 <div class="av" role="img" aria-label="갓생 랩 로고"></div>
 <h1>갓생 랩</h1>
-<p>직접 써 보고 고른 살림 꿀템 ✨ 그리고 무료 갓생 앱</p>
-<div class="chips"><a class="chip" href="https://www.instagram.com/archangel.m1n/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>인스타그램</a><a class="chip" href="#apps">🎯 무료 앱</a></div>
+<p>심심할 때 하는 신박한 놀거리와 살림 꿀템</p>
+<div class="chips"><a class="chip" href="https://www.instagram.com/archangel.m1n/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>인스타그램</a><a class="chip" href="#shop">🏠 살림 꿀템</a><a class="chip" href="#apps">🎮 놀거리</a></div>
 </section>
 
 <div class="a2h" id="a2h"><img src="/img/icon-192.png" alt=""><div><b>홈 화면에 추가해 두세요</b>공유 → ‘홈 화면에 추가’하면 앱처럼 열려요</div><button aria-label="닫기" id="a2hx">×</button></div>
 
-<a class="jo" href="joseung/"><div><h2>저승<br>입국심사</h2><p>동명이인을 잘못 데려왔답니다. 염라대왕을 통과하고 돌아오세요.</p><b>심사 받기</b></div><img src="/joseung/king.svg" alt=""></a>
+<section id="apps" class="play" aria-label="놀거리">
+<a class="p1" href="/joseung/"><h3>저승<br>입국심사</h3><p>염라대왕을 통과하고 이승으로 돌아오세요</p><img src="/joseung/king.svg" alt=""></a>
+<a class="p2" href="/bomb/"><h3>궁합<br>폭탄</h3><p>폰 하나, 손가락 둘. 안 맞으면 터져요</p><img src="/bomb/bomb.svg" alt=""></a>
+<a class="p3" href="/animal-iq/"><h3>동물 아이큐<br>대전</h3><p>금붕어한테 지면 창피합니다</p><img src="/animal-iq/chimp.svg" alt=""></a>
+<a class="p4" href="/dokkaebi/"><h3>도깨비<br>전당포</h3><p>아침잠을 맡기고 2027년 운을 사 오세요</p><img src="/dokkaebi/dokkaebi.svg" alt=""></a>
+</section>
 
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="찾는 꿀템을 검색해 보세요" aria-label="상품 검색"></label>
 
@@ -96,16 +108,6 @@ footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px +
 <p class="dis" id="dis"></p>
 </section>
 
-<section id="apps">
-<div class="sec"><h2>무료 갓생 앱</h2><span>설치·가입 없이 바로</span></div>
-<div class="links">
-<a href="joseung/"><span class="ic" style="background:#e2452b">👹</span><div><b>저승 입국심사</b><small>죄목, 환생, 2027 운세, 친구 궁합까지 2분</small></div><span class="chev">›</span></a>
-<a href="test/"><span class="ic" style="background:linear-gradient(135deg,#ffcc00,#ff6b2c)">🔥</span><div><b>2027 갓생 유형 테스트</b><small>12문항으로 찾는 나의 새해 루틴</small></div><span class="chev">›</span></a>
-<a href="mandalart/"><span class="ic" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">🎯</span><div><b>만다라트 메이커</b><small>목표판 만들고 배경화면 저장</small></div><span class="chev">›</span></a>
-<a href="survive/"><span class="ic" style="background:linear-gradient(135deg,#5ac8fa,#5e5ce6)">🥶</span><div><b>자취 겨울 생존력 테스트</b><small>10문항으로 보는 나의 겨울나기 레벨</small></div><span class="chev">›</span></a>
-<a href="class-movie/"><span class="ic" style="background:linear-gradient(135deg,#3a1c71,#ff375f)">🎞️</span><div><b>우리 반 시네마</b><small>학급 사진으로 추억 영상 만들기</small></div><span class="chev">›</span></a>
-</div>
-</section>
 <div id="ad-home" class="ad-slot"></div>
 </div>
 <footer><a href="privacy.html">개인정보처리방침</a> · © 2027 갓생 랩</footer>

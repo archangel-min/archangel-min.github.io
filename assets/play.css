@@ -1,0 +1,26 @@
+/* 놀거리 공통. 색은 각 앱이 --bg --panel --ink --hot --field 로 정한다 */
+@font-face{font-family:Plex;font-weight:500;src:url(/assets/fonts/plex5.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:700;src:url(/assets/fonts/plex7.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 Plex,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15}
+main{max-width:520px;margin:0 auto;position:relative}
+.bar{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 0;font-size:14px}
+.bar a,.bar button{color:var(--barc,var(--ink));background:none;padding:6px 0;text-decoration:none}
+.go{display:block;width:100%;background:var(--hot);color:var(--hotc,#fff);font:400 23px/1.2 var(--disp);padding:16px;border:3px solid var(--ink);border-radius:var(--r,14px);box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.go:disabled{opacity:.45;cursor:default}
+.go.alt{background:var(--field);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .go{font-size:19px}
+.acts{display:grid;gap:16px}
+label.f{display:block;font-weight:700;margin-bottom:14px}
+input.t{display:block;width:100%;margin-top:5px;background:var(--field);border:3px solid var(--ink);padding:11px 12px;font-size:18px;border-radius:10px}
+.err{font-weight:700;min-height:1.5em;color:var(--errc,var(--hot))}
+.time{height:14px;border:3px solid var(--ink);background:var(--field);overflow:hidden}.time i{display:block;height:100%;background:var(--hot);transform-origin:left}
+#after{background:#f5f5f7;color:#1d1d1f;padding:1px 0 calc(24px + env(safe-area-inset-bottom))}
+#after footer{max-width:520px;margin:24px auto 0;padding:0 20px;font-size:13px;color:#5c5c62}#after footer a{color:inherit;margin-right:10px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;width:max-content;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
