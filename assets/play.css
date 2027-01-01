@@ -9,15 +9,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-act
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15}
 main{max-width:520px;margin:0 auto;position:relative}
-.bar{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 0;font-size:14px}
-.bar a,.bar button{color:var(--barc,var(--ink));background:none;padding:6px 0;text-decoration:none}
-.go{display:block;width:100%;background:var(--hot);color:var(--hotc,#fff);font:400 23px/1.2 var(--disp);padding:16px;border:3px solid var(--ink);border-radius:var(--r,14px);box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.bar{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 20px 0;font-size:14px}
+.bar a,.bar button{color:var(--barc,var(--ink));background:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0;text-decoration:none}
+.go{display:block;width:100%;background:var(--hot);color:var(--hotc,#fff);font:400 23px/1.2 var(--disp);padding:16px;border:3px solid var(--ink);border-radius:var(--r,14px);box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s,scale .12s}
 .go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.go:disabled{opacity:.45;cursor:default}
 .go.alt{background:var(--field);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .go{font-size:19px}
 .acts{display:grid;gap:16px}
 label.f{display:block;font-weight:700;margin-bottom:14px}
 input.t{display:block;width:100%;margin-top:5px;background:var(--field);border:3px solid var(--ink);padding:11px 12px;font-size:18px;border-radius:10px}
+input.t[aria-invalid]{border-color:#d70015}
 .err{font-weight:700;min-height:1.5em;color:var(--errc,var(--hot))}
 .time{height:14px;border:3px solid var(--ink);background:var(--field);overflow:hidden}.time i{display:block;height:100%;background:var(--hot);transform-origin:left}
 #after{background:#f5f5f7;color:#1d1d1f;padding:1px 0 calc(24px + env(safe-area-inset-bottom))}
