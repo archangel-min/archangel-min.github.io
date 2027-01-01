@@ -10,8 +10,8 @@ body{background:var(--nok);color:var(--ink);font:500 16px/1.55 Plex,"Apple SD Go
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--jang);outline-offset:3px}
-.bar{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 0;font-size:14px}
-.bar a,.bar button{color:#d9ebe4;background:none;padding:6px 0;text-decoration:none}
+.bar{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 20px 0;font-size:14px}
+.bar a,.bar button{color:#d9ebe4;background:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0;text-decoration:none}
 main{max-width:520px;margin:0 auto;position:relative}
 #stage{position:relative;height:clamp(250px,40dvh,350px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 #king{height:100%;aspect-ratio:360/300;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -38,7 +38,7 @@ main{max-width:520px;margin:0 auto;position:relative}
 #desk h1{font:400 clamp(54px,17vw,84px)/.98 Yeon,serif;margin:0 0 14px;color:#b3200f;letter-spacing:-.02em}
 #desk h2{font:400 30px/1.2 Yeon,serif;margin:0 0 6px}
 #desk p{margin:0 0 16px;max-width:36em}
-.go{display:block;width:100%;background:#c22a14;color:#fff;font:400 25px/1.2 Yeon,serif;padding:16px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.go{display:block;width:100%;background:#c22a14;color:#fff;font:400 25px/1.2 Yeon,serif;padding:16px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s,scale .12s}
 .go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
 .go:disabled{background:#a99b6d;cursor:default}
 .go.alt{background:var(--paper);color:var(--ink)}
@@ -51,6 +51,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}
 .terms{height:118px;overflow:auto;background:var(--paper);border:2px solid var(--ink);padding:10px 12px;font-size:14px;margin-bottom:10px}
 .terms p{margin:0 0 8px!important}.terms button{background:none;padding:0;text-decoration:underline;color:#a31c0c;font-weight:700}
 .ck{display:flex;gap:10px;align-items:center;margin-bottom:16px;font-weight:700}.ck input{width:24px;height:24px;accent-color:#b3200f}
+input.t[aria-invalid]{border-color:#d70015}
 .err{color:#a31c0c;font-weight:700;min-height:1.5em;margin:0 0 6px!important}
 .num{font:400 76px/1 Yeon,serif;text-align:center;color:#b3200f;margin:4px 0!important}
 input[type=range]{width:100%;accent-color:#b3200f;height:40px;margin:0 0 16px}

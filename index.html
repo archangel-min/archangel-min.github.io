@@ -6,138 +6,121 @@
 <title>갓생 랩 · 신박한 놀거리와 살림 꿀템</title>
 <meta name="description" content="저승 입국심사, 궁합 폭탄, 동물 아이큐 대전, 도깨비 전당포. 신박한 놀거리와 살림 꿀템.">
 <meta property="og:type" content="website"><meta property="og:title" content="갓생 랩"><meta property="og:description" content="저승 입국심사, 궁합 폭탄, 동물 아이큐 대전, 도깨비 전당포. 신박한 놀거리와 살림 꿀템"><meta property="og:image" content="https://archangel-min.github.io/img/og-joseung.png">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f2f2f7">
 <link rel="icon" href="/img/icon-192.png">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="갓생 랩">
 <style>
-:root{color-scheme:light dark}
-*{box-sizing:border-box;min-width:0}html,body{margin:0}
-body{background:var(--g-bg);color:var(--g-ink);font-size:16px;line-height:1.45;word-break:keep-all;letter-spacing:-.01em}
-.ticker{background:#1d1d1f;color:#f5f5f7;font-size:12.5px;font-weight:500;overflow:hidden;white-space:nowrap;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
-.ticker div{display:inline-block;animation:tick 28s linear infinite;padding-left:100%}
-.ticker span{margin-right:48px}.ticker b{color:#ff9fc6;font-weight:600}
-@keyframes tick{to{transform:translateX(-100%)}}
-.wrap{max-width:520px;margin:0 auto;padding:0 18px 40px}
-.prof{text-align:center;padding:34px 0 22px;position:relative}
-.share{position:absolute;right:0;top:22px;width:40px;height:40px;border-radius:50%;border:0;background:var(--g-card);color:var(--g-ink);display:grid;place-items:center;cursor:pointer}
-.share svg{width:18px;height:18px}
-.av{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;background:url(/img/icon-192.png) center/cover;box-shadow:0 8px 24px -10px rgba(255,45,146,.6)}
-.prof h1{font-size:28px;font-weight:700;letter-spacing:-.035em;margin:0}
-.prof p{color:var(--g-2);margin:6px 0 16px;font-size:15px}
-.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--g-card);color:var(--g-ink);text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:99px;border:.5px solid var(--g-line)}
-.chip svg{width:16px;height:16px}
-.search{display:flex;align-items:center;gap:8px;background:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));border-radius:12px;padding:0 12px;margin:6px 0 26px}
-.search svg{width:17px;height:17px;color:var(--g-2);flex:none}
-.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--g-ink);padding:10px 0;outline:none}
-.search input::placeholder{color:var(--g-2)}
-.hero{display:block;background:var(--g-card);border-radius:28px;overflow:hidden;text-decoration:none;color:var(--g-ink);text-align:center;margin-bottom:34px;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
-.hero:active{transform:scale(.98)}
-.hero .tx{padding:30px 22px 14px}
-.hero .bdg{display:inline-block;color:var(--g-pink);border:1.5px solid currentColor;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;margin-bottom:12px}
-.hero h2{font-size:28px;line-height:1.18;font-weight:700;letter-spacing:-.04em;margin:0}
-.hero .nm{color:var(--g-2);font-size:15px;margin:10px 0 0}
-.hero .pr{font-size:17px;font-weight:600;margin:4px 0 16px}
-.hero .ctas{display:flex;justify-content:center;gap:18px;align-items:center}
-.btn-b{background:var(--g-blue);color:#fff;font-size:15px;font-weight:600;padding:9px 20px;border-radius:99px}
-.lnk{color:var(--g-blue);font-size:15px}
-.hero img{width:100%;aspect-ratio:1/.85;object-fit:contain;display:block;margin-top:10px;background:#fff}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 12px}
-.sec h2{font-size:22px;font-weight:700;letter-spacing:-.035em;margin:0}
-.sec span{font-size:13px;color:var(--g-2)}
-.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
-.cats button{flex:none;border:0;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--g-card);color:var(--g-ink);cursor:pointer}
-.cats button[aria-pressed=true]{background:var(--g-ink);color:var(--g-bg)}
-#empty{display:none;text-align:center;color:var(--g-2);padding:24px 0}
-.dis{font-size:11.5px;color:var(--g-2);margin:12px 4px 36px;line-height:1.5}
-.links{display:grid;gap:10px;margin-bottom:34px}
-.links a{display:flex;align-items:center;gap:14px;background:var(--g-card);border-radius:18px;padding:10px 16px 10px 10px;text-decoration:none;color:var(--g-ink);transition:transform .2s cubic-bezier(.3,1.3,.6,1)}
-.links a:active{transform:scale(.97)}
-.links .ic{width:52px;height:52px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:26px}
-.links div{flex:1}.links b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.links small{color:var(--g-2);font-size:13px}
-.links .chev{color:var(--g-2);font-size:22px;font-weight:300}
-.a2h{display:none;align-items:center;gap:12px;background:var(--g-card);border-radius:18px;padding:12px 14px;margin-bottom:22px;font-size:13px;color:var(--g-2)}
-.a2h img{width:40px;height:40px;border-radius:10px}.a2h b{display:block;color:var(--g-ink);font-size:14px}
-.a2h button{margin-left:auto;border:0;background:none;color:var(--g-2);font-size:20px;cursor:pointer}
-footer{text-align:center;font-size:12px;color:var(--g-2);padding:0 0 calc(28px + env(safe-area-inset-bottom))}footer a{color:inherit}#visits{margin-top:6px;font-size:11px;font-variant-numeric:tabular-nums}
-.play{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
-.play a{position:relative;display:block;height:272px;border-radius:24px;overflow:hidden;text-decoration:none;padding:18px 16px;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
-.play a:active{transform:scale(.97)}.play h3{font-weight:400;margin:0 0 6px;line-height:1}.play p{margin:0;font-size:14px;line-height:1.4;font-weight:600}
-.play img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:block}
-.play .p1{grid-column:1/-1;height:250px;background:#f6cf4a;color:#1d130d;padding:24px 22px}.p1 h3{font:400 52px/1 Yeon,serif;color:#b3200f}.p1 p{max-width:11em}.play .p1 img{left:auto;right:-26px;transform:none;height:210px}
-.p2{background:#ff4f79;color:#1a0b2e}.p2 h3{font:400 40px/1 BHS,sans-serif;letter-spacing:-.03em}.p2 img{width:140px;bottom:10px!important}
-.p3{background:#9fdcff;color:#12263f}.p3 h3{font:400 33px/1 Jua,sans-serif;letter-spacing:-.03em}.p3 img{width:134px;bottom:-14px!important}
-.play .p7{grid-column:1/-1;height:230px;background:#2b1055;color:#fff;padding:22px}.p7 h3{font:400 54px/1 BHS,sans-serif;color:#ffd23f;letter-spacing:-.03em;text-shadow:3px 3px 0 #ff3d8b}.p7 p{max-width:9em}.play .p7 img{left:auto;right:6px;transform:none;height:205px}
-.play .p6{grid-column:1/-1;height:230px;background:#b3262d;color:#fff8ec;padding:22px}.p6 h3{font:400 56px/1 Jua,sans-serif;color:#ffcc3d;letter-spacing:-.03em}.p6 p{max-width:9em}.play .p6 img{left:auto;right:-10px;transform:none;height:210px}
-.play .p5{grid-column:1/-1;height:230px;background:#24324f;color:#f3e6c4;padding:22px}.p5 h3{font:400 52px/1 Yeon,serif;color:#f2c14e}.p5 p{max-width:9em}.play .p5 img{left:auto;right:-10px;transform:none;height:210px}
-.play .p4{grid-column:1/-1;height:230px;background:#4d1a63;color:#fff;padding:22px}.p4 h3{font:400 68px/.8 Dokdo,serif;letter-spacing:-.09em;color:#ffd23f}.p4 p{max-width:9em}.play .p4 img{left:auto;right:-14px;transform:none;height:216px}
-@font-face{font-family:BHS;src:url(/assets/fonts/bhs.woff2) format("woff2");font-display:swap}@font-face{font-family:Jua;src:url(/assets/fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:Dokdo;src:url(/assets/fonts/dokdo.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Yeon;src:url(/assets/fonts/yeon.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}html{scroll-padding-top:calc(64px + env(safe-area-inset-top))}
+body{background:var(--g-bg);color:var(--g-ink);font-size:16px;line-height:24px;word-break:keep-all;letter-spacing:-.01em}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 var(--edge)}
+.topbar b{margin-right:auto}
+/* 글자 위계: 큰 제목 32 > 구역 제목 24 > 카드 제목 17 > 보조 13 회색 */
+h1{font-size:32px;line-height:40px;font-weight:800;letter-spacing:-.04em}
+h2{font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.035em}
+h3{font-size:17px;line-height:24px;font-weight:700;letter-spacing:-.025em}
+.sub{color:var(--g-2);font-size:15px;line-height:20px;margin-top:4px}
+.sm{color:var(--g-2);font-size:13px;line-height:20px}
+.intro{padding:24px 0 20px}
+.a2h{display:none;align-items:center;gap:var(--gap);margin-bottom:var(--gap)}
+.a2h .in{width:44px;height:44px}.a2h h3{font-size:15px;line-height:20px}.a2h div{flex:1}.a2h .ico{color:var(--g-2)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.game h3{padding:12px 4px 0}.game p{padding:0 4px 4px;color:var(--g-2);font-size:13px;line-height:18px}
+.pic{display:block;position:relative;height:132px;overflow:hidden}
+.pic img{position:absolute;left:50%;bottom:0;height:120px;width:auto;max-width:none;transform:translateX(-50%)}
+.game:first-child{grid-column:1/-1}.game:first-child .pic{height:216px}.game:first-child img{height:208px}.game:first-child h3{font-size:20px;line-height:28px}.game:first-child p{font-size:15px;line-height:20px}
+#shop{padding-top:48px}
+.search{display:flex;align-items:center;gap:var(--gap);height:48px;padding:0 4px 0 12px;margin:16px 0 var(--gap);color:var(--g-2);cursor:text}
+.search input{flex:1;height:48px;border:0;padding:0;background:none;font-size:16px;color:var(--g-ink);outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--g-2)}.search:focus-within{box-shadow:inset 0 0 0 2px var(--g-blue)}.search.bad{box-shadow:inset 0 0 0 2px var(--g-err)}
+.cats{display:flex;gap:var(--gap);overflow-x:auto;margin:0 calc(var(--edge)*-1) var(--gap);padding:0 var(--edge);scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--g-card);font-size:15px;font-weight:600;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--g-ink);color:#fff}
+.hero{margin-bottom:var(--gap)}
+.hero .pc-img{display:block;aspect-ratio:4/3}.hero .tx{display:block;padding:16px 4px 12px}
+.hero h3{font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.04em;margin:4px 0}
+.buy{display:grid;place-items:center;height:48px;background:var(--g-blue);color:#fff;font-size:16px;font-weight:700}
+#empty{display:none;text-align:center;padding:24px 0}#dis{margin-top:4px;font-size:12px;line-height:16px;color:var(--g-2)}
+footer{text-align:center;font-size:13px;line-height:20px;color:var(--g-2);padding:36px var(--edge) calc(108px + env(safe-area-inset-bottom))}footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit}#visits{font-size:12px;font-variant-numeric:tabular-nums}
+#clr{visibility:hidden;color:var(--g-2)}#q::-webkit-search-cancel-button{display:none}#sf{position:relative}
+/* 하단 탭: 바깥 반경 32, 여백 4, 안쪽 반경 28 */
+.tabs{position:fixed;z-index:50;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 40px),360px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);height:64px;padding:4px;border-radius:32px;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.6),0 0 0 .5px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.16)}
+.tabs.glass{background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.76))}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:0;border:0;padding:0;background:none;border-radius:28px;font-size:11px;line-height:16px;font-weight:600;color:#3c3c43;cursor:pointer}
+.tabs button[aria-current=true]{background:rgba(0,0,0,.06);color:#0055b3}
+:focus-visible{outline:3px solid var(--g-blue);outline-offset:-3px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--g-ink);color:#fff;font-size:15px;padding:12px 20px;border-radius:24px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="ticker" aria-hidden="true"><div><span><b>안내</b> 이 페이지의 쿠팡 링크로 구매하시면 일정액의 수수료를 받아 운영에 도움이 됩니다</span><span><b>❄️ 겨울 꿀템</b> 릴스에 나온 단열 뽁뽁이 바로 아래에 있어요</span></div></div>
-<div class="wrap">
-<section class="prof">
-<button class="share" id="share" aria-label="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
-<div class="av" role="img" aria-label="갓생 랩 로고"></div>
-<h1>갓생 랩</h1>
-<p>심심할 때 하는 신박한 놀거리와 살림 꿀템</p>
-<div class="chips"><a class="chip" href="https://www.instagram.com/archangel.m1n/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>인스타그램</a><a class="chip" href="#shop">🏠 살림 꿀템</a><a class="chip" href="#apps">🎮 놀거리</a></div>
+<header class="topbar glass"><div><b>갓생 랩</b><a class="ico press" href="https://www.instagram.com/archangel.m1n/" target="_blank" rel="noopener" aria-label="인스타그램"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><button class="ico" id="share" aria-label="공유하기"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg></button></div></header>
+<main class="wrap">
+<div class="intro"><h1>신박한 놀거리</h1><p class="sub">심심할 때 한 판씩, 결과는 친구에게 보내세요</p></div>
+
+<div class="card a2h" id="a2h"><img class="in" src="/img/icon-192.png" alt=""><div><h3>홈 화면에 추가해 두세요</h3><p class="sm">공유 버튼에서 추가하면 앱처럼 열려요</p></div><button class="ico" aria-label="닫기" id="a2hx"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+
+<!-- 새 놀거리: 카드 한 줄 추가. 글꼴과 글자색은 건드리지 말고 그림 칸의 배경색만 정한다 -->
+<section id="apps" class="games" aria-label="놀거리">
+<a class="card game" href="/joseung/"><span class="in pic" style="background:#f6cf4a"><img src="/joseung/king.svg" alt=""></span><h3>저승 입국심사</h3><p>염라대왕을 통과하고 이승으로 돌아오세요</p></a>
+<a class="card game" href="/claw/"><span class="in pic" style="background:#2b1055"><img src="/claw/claw.svg" alt=""></span><h3>2027 복 뽑기</h3><p>동전 세 개로 새해 운을 집게로 뽑아요</p></a>
+<a class="card game" href="/tteokguk/"><span class="in pic" style="background:#b3262d"><img src="/tteokguk/halmeoni.svg" alt=""></span><h3>떡국 대작전</h3><p>할머니 앞에서 떡국 몇 그릇?</p></a>
+<a class="card game" href="/gwageo/"><span class="in pic" style="background:#24324f"><img src="/gwageo/gamdok.svg" alt=""></span><h3>2027 과거시험</h3><p>컨닝하다 걸리면 곤장입니다</p></a>
+<a class="card game" href="/bomb/"><span class="in pic" style="background:#ff4f79"><img src="/bomb/bomb.svg" alt=""></span><h3>궁합 폭탄</h3><p>폰 하나, 손가락 둘. 안 맞으면 터져요</p></a>
+<a class="card game" href="/animal-iq/"><span class="in pic" style="background:#9fdcff"><img src="/animal-iq/chimp.svg" alt=""></span><h3>동물 아이큐 대전</h3><p>금붕어한테 지면 창피합니다</p></a>
+<a class="card game" href="/dokkaebi/"><span class="in pic" style="background:#4d1a63"><img src="/dokkaebi/dokkaebi.svg" alt=""></span><h3>도깨비 전당포</h3><p>아침잠을 맡기고 2027년 운을 사 오세요</p></a>
 </section>
-
-<div class="a2h" id="a2h"><img src="/img/icon-192.png" alt=""><div><b>홈 화면에 추가해 두세요</b>공유 → ‘홈 화면에 추가’하면 앱처럼 열려요</div><button aria-label="닫기" id="a2hx">×</button></div>
-
-<section id="apps" class="play" aria-label="놀거리">
-<a class="p1" href="/joseung/"><h3>저승<br>입국심사</h3><p>염라대왕을 통과하고 이승으로 돌아오세요</p><img src="/joseung/king.svg" alt=""></a>
-<a class="p2" href="/bomb/"><h3>궁합<br>폭탄</h3><p>폰 하나, 손가락 둘. 안 맞으면 터져요</p><img src="/bomb/bomb.svg" alt=""></a>
-<a class="p3" href="/animal-iq/"><h3>동물 아이큐<br>대전</h3><p>금붕어한테 지면 창피합니다</p><img src="/animal-iq/chimp.svg" alt=""></a>
-<a class="p4" href="/dokkaebi/"><h3>도깨비<br>전당포</h3><p>아침잠을 맡기고 2027년 운을 사 오세요</p><img src="/dokkaebi/dokkaebi.svg" alt=""></a>
-<a class="p5" href="/gwageo/"><h3>2027<br>과거시험</h3><p>컨닝하다 걸리면 곤장입니다</p><img src="/gwageo/gamdok.svg" alt=""></a>
-<a class="p6" href="/tteokguk/"><h3>떡국<br>대작전</h3><p>할머니 앞에서 떡국 몇 그릇?</p><img src="/tteokguk/halmeoni.svg" alt=""></a>
-<a class="p7" href="/claw/"><h3>2027<br>복 뽑기</h3><p>동전 세 개로 새해 운을 집게로 뽑아요</p><img src="/claw/claw.svg" alt=""></a>
-</section>
-
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="찾는 꿀템을 검색해 보세요" aria-label="상품 검색"></label>
-
-<div id="hero"></div>
 
 <section id="shop">
-<div class="sec"><h2>꿀템.zip 🏠</h2><span id="cnt"></span></div>
+<h2>살림 꿀템</h2>
+<p id="dis"></p>
+<form id="sf" role="search"><label class="card search" id="sb"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="꿀템 이름으로 찾기" aria-label="상품 검색"><button type="button" class="ico" id="clr" aria-label="검색어 지우기"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label></form>
 <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+<div id="hero"></div>
 <div class="pc-grid" id="grid"></div>
-<p id="empty">검색 결과가 없어요</p>
-<p class="dis" id="dis"></p>
+<p id="empty" class="sub" role="status">맞는 꿀템이 없어요. 다른 단어로 찾아보세요</p>
 </section>
 
 <div id="ad-home" class="ad-slot"></div>
-</div>
-<footer><a href="privacy.html">개인정보처리방침</a> · © 2027 갓생 랩<div id="visits" hidden></div></footer>
+</main>
+<footer><a href="/privacy.html">개인정보처리방침</a><br>© 2027 갓생 랩<div id="visits" hidden></div></footer>
+<nav class="tabs glass" aria-label="바로 가기"><button data-t="apps" aria-current="true"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a5 5 0 014.9 4l.9 4.5a2.6 2.6 0 01-4.5 2.2L16 16H8l-1.8 1.7a2.6 2.6 0 01-4.5-2.2L2.6 11a5 5 0 014.9-4z"/><path d="M8.5 10v3M7 11.5h3M15 11.5h.01M17.5 11.5h.01"/></svg>놀거리</button><button data-t="shop"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1 11a2 2 0 01-2 2h-11a2 2 0 01-2-2zM8.5 10.5V7a3.5 3.5 0 017 0v3.5"/></svg>꿀템</button><button data-t="find"><svg class="i24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg>검색</button></nav>
+<div id="toast" role="status"></div>
+<script src="/assets/ui.js"></script>
 <script src="/assets/products.js"></script>
 <script>
-const P=GL_PRODUCTS,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const f=P.find(p=>p.featured);
-if(f)document.getElementById('hero').innerHTML=`<a class="hero" href="${esc(f.url)}" target="_blank" rel="sponsored noopener"><div class="tx">${f.badge?`<span class="bdg">${esc(f.badge)}</span>`:''}<h2>겨울에 창문<br>그냥 두는 사람,<br>당장 멈추세요.</h2><p class="nm">${esc(f.name)}</p>${f.price?`<p class="pr">${esc(f.price)}</p>`:'<div style="height:14px"></div>'}<div class="ctas"><span class="btn-b">구매하기</span><span class="lnk">쿠팡에서 보기 ›</span></div></div><img src="${esc(f.img)}" alt="${esc(f.name)}"></a>`;
-const cats=['전체',...new Set(P.map(p=>p.cat))];let cat='전체';
-const grid=document.getElementById('grid'),q=document.getElementById('q');
-function render(){const k=q.value.trim().toLowerCase();
- const list=P.filter(p=>(cat==='전체'||p.cat===cat)&&(!k||(p.name+p.note+p.cat).toLowerCase().includes(k)));
- grid.className='pc-grid'+(list.length===1?' one':'');grid.innerHTML=list.map(GL_card).join('');
- document.getElementById('empty').style.display=list.length?'none':'block';
- document.getElementById('cnt').textContent=list.length+'개';
- document.getElementById('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${esc(c)}</button>`).join('');}
-document.getElementById('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;render()}};
-q.oninput=()=>{render();if(q.value)document.getElementById('shop').scrollIntoView({block:'start',behavior:'smooth'})};
+const $=i=>document.getElementById(i),P=GL_PRODUCTS,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=P.find(p=>p.featured),q=$('q'),sb=$('sb'),cats=['전체',...new Set(P.map(p=>p.cat))];let cat='전체';
+if(f)$('hero').innerHTML=`<a class="card hero" href="${esc(f.url)}" target="_blank" rel="sponsored noopener"><span class="pc-img"><img src="${esc(f.img)}" alt=""></span><span class="tx">${f.badge?`<span class="pc-badge">${esc(f.badge)}</span>`:''}<h3>겨울에 창문 그냥 두는 사람, 당장 멈추세요.</h3><span class="sm">${esc(f.name)}</span></span><span class="in buy">쿠팡에서 보기</span></a>`;
+$('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+$('dis').textContent=GL_DISCLOSURE;
+/* 첫 화면에서는 대표 상품을 크게, 찾거나 고르면 전부 같은 카드로 */
+let n=0;
+function render(){const k=q.value.trim().toLowerCase(),top=!k&&cat==='전체'&&!!f;
+ const list=P.filter(p=>!(top&&p===f)&&(cat==='전체'||p.cat===cat)&&(!k||(p.name+p.note+p.cat).toLowerCase().includes(k)));
+ n=list.length;$('hero').hidden=!top;$('grid').innerHTML=list.map(GL_card).join('');$('empty').style.display=n?'none':'block';sb.classList.remove('bad');$('clr').style.visibility=q.value?'visible':'hidden'}
 render();
-document.getElementById('dis').textContent=GL_DISCLOSURE;
-document.getElementById('share').onclick=async()=>{const d={title:'갓생 랩',url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(location.href);alert('링크를 복사했어요')}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+/* 결과가 없으면 검색창을 흔든다. 한글은 조합 중에 잠깐 0건이 되므로 타자가 멈춘 뒤에만 */
+const wrong=()=>{sb.classList.add('bad');GL_shake(sb)};let tm;
+q.oninput=()=>{render();clearTimeout(tm);if(!n)tm=setTimeout(wrong,700)};
+$('clr').onclick=()=>{q.value='';clearTimeout(tm);render();q.focus()};
+$('sf').onsubmit=e=>{e.preventDefault();clearTimeout(tm);if(!q.value.trim()||!n)wrong();else q.blur()};
+/* 하단 탭 */
+const tabs=[...document.querySelectorAll('.tabs button')],mark=t=>tabs.forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=y=>scrollTo({top:y,behavior:calm?'auto':'smooth'});
+const spy=()=>mark(document.activeElement===q?'find':$('shop').getBoundingClientRect().top<innerHeight*.4?'shop':'apps');
+tabs.forEach(b=>b.onclick=()=>{const t=b.dataset.t,y=e=>e.getBoundingClientRect().top+scrollY-document.querySelector('.topbar').offsetHeight-12;
+ if(t==='find'){q.focus({preventScroll:true});go(y(sb))}else{q.blur();go(t==='apps'?0:y(document.querySelector('#shop h2')))}});
+addEventListener('scroll',spy,{passive:true});q.onfocus=q.onblur=()=>setTimeout(spy);spy();
+const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;setTimeout(()=>$('toast').style.opacity=0,2200)};
+$('share').onclick=async()=>{const u=location.origin+'/';if(navigator.share){try{await navigator.share({title:'갓생 랩',url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);toast('링크를 복사했어요')}catch(e){toast('주소창의 링크를 복사해 주세요')}}};
 const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!sa&&/iPhone|iPad|Android/i.test(navigator.userAgent)&&!localStorage.getItem('a2h-x'))document.getElementById('a2h').style.display='flex';
-document.getElementById('a2hx').onclick=()=>{localStorage.setItem('a2h-x',1);document.getElementById('a2h').style.display='none'};
+if(!sa&&/iPhone|iPad|Android/i.test(navigator.userAgent)&&!localStorage.getItem('a2h-x'))$('a2h').style.display='flex';
+$('a2hx').onclick=()=>{localStorage.setItem('a2h-x',1);$('a2h').style.display='none'};
 </script>
 <script src="/assets/visit.js" defer></script>
 </body>
